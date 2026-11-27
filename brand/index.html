@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Brand — Antonio Castellucci</title>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #000;
+    --panel: #0b0b0d;
+    --line: rgb(200 200 212 / .14);
+    --text: #ececef;
+    --soft: #c5c5cc;
+    --muted: #8e8e98;
+    --blue: #5aa9f0;
+    --accent: #ffa133;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 56px 24px 88px; }
+  a { color: var(--accent); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--soft); }
+  .top img { display: block; height: 44px; width: auto; }
+  .top p { color: var(--soft); max-width: 70ch; margin: 22px 0 0; }
+  h2 { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 64px 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  .note { color: var(--soft); max-width: 78ch; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 820px) { .grid, .grid.two { grid-template-columns: 1fr; } }
+  figure { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+  .stage { display: flex; align-items: center; justify-content: center; gap: 22px; height: 150px; padding: 0 18px; }
+  .stage.pair { padding: 0; gap: 0; align-items: stretch; }
+  .stage.pair > div { flex: 1; display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .dark { background: #000; }
+  .light { background: #fff; }
+  .stage img { display: block; }
+  figcaption { padding: 12px 16px 14px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
+  figcaption b { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
+  figcaption code { display: block; margin-top: 6px; }
+
+  ul.rules { margin: 20px 0 0; padding: 0 0 0 18px; color: var(--soft); max-width: 78ch; }
+  ul.rules li { margin-bottom: 6px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 820px) { .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sw { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+  .sw i { display: block; height: 76px; border-bottom: 1px solid var(--line); }
+  .sw div { padding: 10px 12px 12px; font-size: 13px; color: var(--soft); }
+  .sw b { display: block; color: var(--text); font-weight: 600; }
+
+  .type { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 820px) { .type { grid-template-columns: 1fr; } }
+  .type > div { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; background: var(--panel); color: var(--soft); font-size: 14px; }
+
+  /* the signature */
+  .tool { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+  @media (max-width: 820px) { .tool { grid-template-columns: 1fr; } }
+  .previews { display: grid; gap: 14px; }
+  .mail { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .mail .cap { padding: 9px 16px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--panel); border-bottom: 1px solid var(--line); }
+  .mail .body { padding: 22px 20px; }
+  .mail.light .body { background: #fff; }
+  .mail.dark .body { background: #1f1f1f; }
+  .mail pre { margin: 0; padding: 18px 20px; background: #fff; color: #202124; font: 14px/1.5 Arial, Helvetica, sans-serif; white-space: pre-wrap; }
+  .panel { border: 1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--panel); display: grid; gap: 12px; }
+  label { display: grid; gap: 6px; font-size: 13px; color: var(--soft); }
+  input { width: 100%; padding: 10px 12px; border-radius: 7px; border: 1px solid var(--line); background: #000; color: var(--text); font: inherit; }
+  input:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  button { padding: 11px 14px; border-radius: 7px; border: 1px solid var(--line); background: #17171a; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+  button.main { background: var(--text); color: #000; border-color: var(--text); }
+  button:hover { filter: brightness(1.12); }
+  .status { font-size: 13px; color: var(--muted); min-height: 1.6em; margin: 0; }
+  .status.ok { color: #7fd69b; }
+  .status.warn { color: var(--accent); }
+  .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+  .steps > div { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; background: var(--panel); color: var(--soft); font-size: 14px; }
+  .steps ol { margin: 0; padding-left: 18px; }
+  .steps li { margin-bottom: 4px; }
+
+  .avatar { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+  .avatar img { border-radius: 50%; display: block; box-shadow: 0 0 0 1px rgb(255 255 255 / .16); }
+
+  table.files { border-collapse: collapse; width: 100%; font-size: 14px; }
+  table.files td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--soft); }
+  table.files td:first-child { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img src="logo/lockup-on-dark.svg" alt="Antonio Castellucci">
+    <p>
+      Il logo, i colori, i caratteri e la firma delle mail. Le iniziali fanno il disegno: la C è un'orbita,
+      la A sta al centro e il pianeta blu del sito viaggia sull'orbita, nell'apertura della C.
+    </p>
+  </div>
+
+  <h2>Logo</h2>
+  <div class="grid">
+    <figure>
+      <div class="stage pair">
+        <div class="dark"><img src="logo/mark-on-dark.svg" width="88" height="88" alt=""></div>
+        <div class="light"><img src="logo/mark-on-light.svg" width="88" height="88" alt=""></div>
+      </div>
+      <figcaption><b>Il segno</b>Chiaro con il pianeta azzurro su sfondi scuri, scuro con il pianeta blu su sfondi chiari.
+        <code>mark-on-dark · mark-on-light</code></figcaption>
+    </figure>
+    <figure>
+      <div class="stage pair">
+        <div class="dark"><img src="logo/mark-white.svg" width="88" height="88" alt=""></div>
+        <div class="light"><img src="logo/mark-black.svg" width="88" height="88" alt=""></div>
+      </div>
+      <figcaption><b>A un colore</b>Per la stampa a un colore, le incisioni, gli sfondi colorati o fotografici.
+        <code>mark-white · mark-black</code></figcaption>
+    </figure>
+    <figure>
+      <div class="stage dark">
+        <img src="logo/mark-small-on-dark.svg" width="32" height="32" alt="">
+        <img src="logo/mark-small-on-dark.svg" width="24" height="24" alt="">
+        <img src="logo/mark-small-on-dark.svg" width="16" height="16" alt="">
+      </div>
+      <figcaption><b>Ridotto</b>Lo stesso disegno con i tratti più spessi, da 32 px in giù.
+        <code>mark-small-on-dark · mark-small-on-light</code></figcaption>
+    </figure>
+    <figure>
+      <div class="stage pair">
+        <div class="dark"><img src="logo/tile.svg" width="72" height="72" alt="" style="box-shadow: 0 0 0 1px rgb(255 255 255 / .12); border-radius: 16px"></div>
+        <div class="light"><img src="logo/tile.svg" width="72" height="72" alt=""></div>
+      </div>
+      <figcaption><b>Su piastrella</b>Quando lo sfondo non si conosce: mail, anteprime, icone.
+        <code>tile · favicon</code></figcaption>
+    </figure>
+    <figure style="grid-column: span 2">
+      <div class="stage pair" style="flex-direction: column">
+        <div class="dark"><img src="logo/lockup-on-dark.svg" height="38" alt=""></div>
+        <div class="light"><img src="logo/lockup-on-light.svg" height="38" alt=""></div>
+      </div>
+      <figcaption><b>Con il nome</b>Il nome è in Jost, maiuscolo e spaziato; nei file è già convertito in tracciati, quindi non serve avere il font.
+        <code>lockup-on-dark · lockup-on-light</code></figcaption>
+    </figure>
+  </div>
+  <ul class="rules">
+    <li>Il pianeta è l'unico elemento a colori ed è sempre blu; anello e A hanno un solo colore, chiaro su scuro e scuro su chiaro.</li>
+    <li>Attorno al logo resta libero almeno un quarto della sua altezza.</li>
+    <li>Sopra i 32 px si usa il segno pieno, da 32 px in giù quello ridotto. Con il nome, l'altezza minima è 28 px, perché le lettere restino leggibili.</li>
+    <li>Il disegno non si ruota, non si deforma e non prende ombre o sfumature.</li>
+  </ul>
+
+  <h2>Colori</h2>
+  <div class="swatches">
+    <div class="sw"><i style="background:#000000"></i><div><b>Nero</b>#000000<br>sfondo</div></div>
+    <div class="sw"><i style="background:#ececef"></i><div><b>Chiaro</b>#ececef<br>logo e testi su scuro</div></div>
+    <div class="sw"><i style="background:#5aa9f0"></i><div><b>Azzurro</b>#5aa9f0<br>pianeta su scuro</div></div>
+    <div class="sw"><i style="background:#2f6fc8"></i><div><b>Blu</b>#2f6fc8<br>pianeta e link su chiaro</div></div>
+    <div class="sw"><i style="background:#0b0b0c"></i><div><b>Scuro</b>#0b0b0c<br>logo su chiaro</div></div>
+    <div class="sw"><i style="background:#ffa133"></i><div><b>Ambra</b>#ffa133<br>accento del sito, non nel logo</div></div>
+  </div>
+
+  <h2>Caratteri</h2>
+  <div class="type">
+    <div><h3>Jost, peso 500</h3>Il nome: maiuscolo, con spaziatura tra le lettere di 0,22 em. È anche il carattere dei titoli del sito.</div>
+    <div><h3>Geist</h3>I testi del sito e dei documenti. Geist Mono per etichette, numeri e codice.</div>
+    <div><h3>Arial</h3>Solo nella firma delle mail: i programmi di posta non caricano i caratteri, quindi si usa quello di sistema.</div>
+  </div>
+
+  <h2>Firma delle mail</h2>
+  <div class="tool">
+    <div class="previews">
+      <div class="mail light"><div class="cap">Su sfondo chiaro</div><div class="body" id="pv-light"></div></div>
+      <div class="mail dark"><div class="cap">Tema scuro — indicativo, ogni programma adatta i colori a modo suo</div><div class="body" id="pv-dark"></div></div>
+      <div class="mail"><div class="cap">Solo testo, per il telefono</div><pre id="pv-text"></pre></div>
+    </div>
+    <div class="panel">
+      <label>Telefono
+        <input id="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+39 000 000 0000">
+      </label>
+      <p class="status">Il numero resta in questa pagina: non viene salvato né inviato. Lasciando il campo vuoto, la riga non compare.</p>
+      <button class="main" id="copy-html" type="button">Copia la firma</button>
+      <button id="copy-text" type="button">Copia il solo testo</button>
+      <p class="status" id="copied" role="status"></p>
+      <p class="status" id="online"></p>
+    </div>
+  </div>
+  <div class="steps">
+    <div><h3>Gmail nel browser</h3><ol>
+      <li>Ingranaggio in alto a destra, poi «Visualizza tutte le impostazioni».</li>
+      <li>Nella scheda «Generali», alla voce «Firma», crea una firma nuova.</li>
+      <li>Incolla con Ctrl+V nel riquadro.</li>
+      <li>Sotto, sceglila per i nuovi messaggi e per le risposte.</li>
+      <li>«Salva modifiche» in fondo alla pagina.</li>
+    </ol></div>
+    <div><h3>Outlook</h3><ol>
+      <li>Nuovo Outlook e outlook.com: Impostazioni, «Account», «Firme».</li>
+      <li>Outlook classico: File, Opzioni, Posta, «Firme».</li>
+      <li>Crea una firma nuova e incolla con Ctrl+V.</li>
+      <li>Sceglila come predefinita per i nuovi messaggi e per le risposte, poi salva.</li>
+    </ol></div>
+    <div><h3>Telefono</h3><ol>
+      <li>Le app di posta accettano di solito solo testo: usa «Copia il solo testo».</li>
+      <li>Per portarlo sul telefono, mandati una mail con il testo e copialo da lì.</li>
+      <li>Incollalo nella voce della firma, nelle impostazioni dell'app di posta.</li>
+    </ol></div>
+    <div><h3>Come è fatta</h3>
+      Il logo è un'immagine che i programmi di posta scaricano dal sito; nome e contatti sono testo vero, quindi
+      si leggono anche quando le immagini sono bloccate. La piastrella nera fa funzionare la stessa immagine su
+      sfondi chiari e scuri.
+    </div>
+  </div>
+
+  <h2>Immagine del profilo</h2>
+  <div class="avatar">
+    <img src="png/avatar.png" width="112" height="112" alt="">
+    <img src="png/avatar.png" width="56" height="56" alt="">
+    <img src="png/avatar.png" width="32" height="32" alt="">
+    <p class="note" style="flex: 1; min-width: 280px; margin: 0">
+      <code>png/avatar.png</code>, 1024 × 1024: il segno su nero, con il margine giusto per il ritaglio a cerchio.
+      Adatto a GitHub e ai profili dove sta bene un logo. Su LinkedIn rende di solito meglio una foto.
+    </p>
+  </div>
+
+  <h2>File</h2>
+  <table class="files">
+    <tr><td><code>logo/*.svg</code></td><td>I disegni: sono loro l'originale, tutto il resto ne deriva.</td></tr>
+    <tr><td><code>png/*.png</code></td><td>Gli stessi in PNG, per i posti che non accettano SVG: segno e piastrella a 1024 px, logo con il nome a 2150 px, immagine del profilo.</td></tr>
+    <tr><td><code>../public/favicon.svg</code></td><td>L'icona del sito: il segno ridotto su piastrella.</td></tr>
+    <tr><td><code>../public/apple-touch-icon.png</code></td><td>L'icona che i telefoni usano per segnalibri e schermata Home.</td></tr>
+    <tr><td><code>../public/brand/signature.png</code></td><td>L'immagine della firma, pubblicata con il sito.</td></tr>
+    <tr><td><code>npm run brand</code></td><td>Ridisegna PNG e icone dopo una modifica a un SVG.</td></tr>
+  </table>
+</main>
+
+<script>
+  const SITE = 'https://caste9612.github.io';
+  const IMG = SITE + '/brand/signature.png';
+  const LINKS = [
+    ['caste9612.github.io', SITE],
+    ['GitHub', 'https://github.com/caste9612'],
+    ['LinkedIn', 'https://www.linkedin.com/in/antonio-castellucci-2398a419b/'],
+  ];
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  // Tables and inline styles only: it is what every mail program keeps, Outlook's Word engine included.
+  function signature(phone, img, c = { name: '#202124', text: '#5f6368', link: '#2f6fc8' }) {
+    const font = 'font-family:Arial,Helvetica,sans-serif;';
+    const tel = phone.replace(/[^\d+]/g, '');
+    const line = phone
+      ? `<a href="tel:${esc(tel)}" style="color:${c.text};text-decoration:none;">${esc(phone)}</a><br>`
+      : '';
+    const links = LINKS.map(([t, u]) => `<a href="${u}" style="color:${c.link};text-decoration:none;">${t}</a>`).join(' &middot; ');
+    return (
+      `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;${font}">` +
+      `<tr><td style="padding:0 14px 0 0;vertical-align:top;">` +
+      `<a href="${SITE}" style="text-decoration:none;"><img src="${img}" width="52" height="52" alt="AC" style="display:block;border:0;width:52px;height:52px;"></a></td>` +
+      `<td style="vertical-align:top;${font}font-size:13px;line-height:19px;color:${c.text};">` +
+      `<span style="font-size:15px;font-weight:bold;color:${c.name};">Antonio Castellucci</span><br>` +
+      `Software engineer<br>${line}${links}</td></tr></table>`
+    );
+  }
+  const plain = (phone) =>
+    ['Antonio Castellucci', 'Software engineer', phone, 'caste9612.github.io', 'github.com/caste9612', 'linkedin.com/in/antonio-castellucci-2398a419b']
+      .filter(Boolean).join('\n');
+
+  const $ = (id) => document.getElementById(id);
+  const phone = () => $('phone').value.trim();
+  function render() {
+    // the previews show the local file; the copied signature points to the published one
+    $('pv-light').innerHTML = signature(phone(), '../public/brand/signature.png');
+    $('pv-dark').innerHTML = signature(phone(), '../public/brand/signature.png', { name: '#e8eaed', text: '#9aa0a6', link: '#8ab4f8' });
+    $('pv-text').textContent = plain(phone());
+  }
+  $('phone').addEventListener('input', render);
+  render();
+
+  async function copy(html, text) {
+    try {
+      const item = { 'text/plain': new Blob([text], { type: 'text/plain' }) };
+      if (html) item['text/html'] = new Blob([html], { type: 'text/html' });
+      await navigator.clipboard.write([new ClipboardItem(item)]);
+      return true;
+    } catch {
+      // older browsers: copy what a hidden box shows
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;left:-9999px;top:0;background:#fff;white-space:pre-wrap';
+      if (html) box.innerHTML = html; else box.textContent = text;
+      document.body.append(box);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      const range = document.createRange();
+      range.selectNodeContents(box);
+      sel.addRange(range);
+      const ok = document.execCommand('copy');
+      sel.removeAllRanges();
+      box.remove();
+      return ok;
+    }
+  }
+  function said(ok, what) {
+    const el = $('copied');
+    el.className = 'status ' + (ok ? 'ok' : 'warn');
+    el.textContent = ok ? what : 'Copia non riuscita: seleziona la firma qui a fianco e copiala a mano.';
+  }
+  $('copy-html').addEventListener('click', async () =>
+    said(await copy(signature(phone(), IMG), plain(phone())), 'Firma copiata: ora incollala nelle impostazioni della posta.'));
+  $('copy-text').addEventListener('click', async () =>
+    said(await copy('', plain(phone())), 'Testo copiato: ora incollalo nella firma del telefono.'));
+
+  // is the image of the signature already on the site?
+  const probe = new Image();
+  probe.onload = () => { $('online').className = 'status ok'; $('online').textContent = 'L\'immagine della firma è online.'; };
+  probe.onerror = () => {
+    $('online').className = 'status warn';
+    $('online').textContent = 'L\'immagine della firma non è ancora online: nelle mail il logo comparirà dopo la pubblicazione del sito.';
+  };
+  probe.src = IMG + '?' + Date.now();
+</script>
+</body>
+</html>

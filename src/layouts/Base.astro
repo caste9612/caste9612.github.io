@@ -39,6 +39,7 @@ const href = (l: Lang) => (Astro.site ? new URL(url(l, path), Astro.site).href :
     <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {Astro.site && alternates && <link rel="canonical" href={href(lang)} />}
     {
       alternates && (

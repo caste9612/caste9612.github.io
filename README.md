@@ -53,6 +53,27 @@ again when the look of the site, a project name or a tagline changes, or when a 
 npm run build:offline && npm run og && npm run build:offline
 ```
 
+## Logo
+
+The logo is drawn in `brand/logo/` as SVG: the mark for dark and for light backgrounds, in one
+colour, with heavier strokes for 32 px and below, on a black tile, and with the name (already turned
+into outlines, so no font is needed). `brand/index.html`, opened in a browser, shows them together
+with the colours, the typefaces and the mail signature, which it copies ready to be pasted into
+Gmail or Outlook. The phone number of the signature is typed in that page and stays there: it is
+never written to a file.
+
+`scripts/brand.mjs` draws the other files from the SVGs: the PNGs in `brand/png/`, the icons of the
+site (`public/favicon.svg`, `public/apple-touch-icon.png`) and the image of the mail signature
+(`public/brand/signature.png`: mail programs load it from the site, so its address must not change).
+Run it when a drawing changes:
+
+```bash
+npm run brand
+```
+
+The header has its own copy of the mark in `src/components/Header.astro`, coloured by the tokens of
+the site.
+
 ## Colours
 
 Every colour of the site is a token at the top of `src/styles/global.css`: pure black surfaces, the
