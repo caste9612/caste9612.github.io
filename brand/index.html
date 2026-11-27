@@ -233,7 +233,8 @@
   const SITE = 'https://caste9612.github.io';
   const IMG = SITE + '/brand/signature.png';
   const LINKS = [
-    ['caste9612.github.io', SITE],
+    // by its name, not its address: "caste9612.github.io" next to "GitHub" reads as another GitHub link
+    ['Portfolio', SITE],
     ['GitHub', 'https://github.com/caste9612'],
     ['LinkedIn', 'https://www.linkedin.com/in/antonio-castellucci-2398a419b/'],
   ];
@@ -251,7 +252,13 @@
       `Software engineer<br>${links}</td></tr></table>`
     );
   }
-  const plain = ['Antonio Castellucci', 'Software engineer', 'caste9612.github.io', 'github.com/caste9612', 'linkedin.com/in/antonio-castellucci-2398a419b'].join('\n');
+  const plain = [
+    'Antonio Castellucci',
+    'Software engineer',
+    'Portfolio: caste9612.github.io',
+    'GitHub: github.com/caste9612',
+    'LinkedIn: linkedin.com/in/antonio-castellucci-2398a419b',
+  ].join('\n');
 
   const $ = (id) => document.getElementById(id);
   // the previews show the local file; the copied signature points to the published one
