@@ -68,9 +68,7 @@
   .mail.dark .body { background: #1f1f1f; }
   .mail pre { margin: 0; padding: 18px 20px; background: #fff; color: #202124; font: 14px/1.5 Arial, Helvetica, sans-serif; white-space: pre-wrap; }
   .panel { border: 1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--panel); display: grid; gap: 12px; }
-  label { display: grid; gap: 6px; font-size: 13px; color: var(--soft); }
-  input { width: 100%; padding: 10px 12px; border-radius: 7px; border: 1px solid var(--line); background: #000; color: var(--text); font: inherit; }
-  input:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   button { padding: 11px 14px; border-radius: 7px; border: 1px solid var(--line); background: #17171a; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
   button.main { background: var(--text); color: #000; border-color: var(--text); }
   button:hover { filter: brightness(1.12); }
@@ -177,10 +175,6 @@
       <div class="mail"><div class="cap">Solo testo, per il telefono</div><pre id="pv-text"></pre></div>
     </div>
     <div class="panel">
-      <label>Telefono
-        <input id="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+39 000 000 0000">
-      </label>
-      <p class="status">Il numero resta in questa pagina: non viene salvato né inviato. Lasciando il campo vuoto, la riga non compare.</p>
       <button class="main" id="copy-html" type="button">Copia la firma</button>
       <button id="copy-text" type="button">Copia il solo testo</button>
       <p class="status" id="copied" role="status"></p>
@@ -243,15 +237,10 @@
     ['GitHub', 'https://github.com/caste9612'],
     ['LinkedIn', 'https://www.linkedin.com/in/antonio-castellucci-2398a419b/'],
   ];
-  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
   // Tables and inline styles only: it is what every mail program keeps, Outlook's Word engine included.
-  function signature(phone, img, c = { name: '#202124', text: '#5f6368', link: '#2f6fc8' }) {
+  function signature(img, c = { name: '#202124', text: '#5f6368', link: '#2f6fc8' }) {
     const font = 'font-family:Arial,Helvetica,sans-serif;';
-    const tel = phone.replace(/[^\d+]/g, '');
-    const line = phone
-      ? `<a href="tel:${esc(tel)}" style="color:${c.text};text-decoration:none;">${esc(phone)}</a><br>`
-      : '';
     const links = LINKS.map(([t, u]) => `<a href="${u}" style="color:${c.link};text-decoration:none;">${t}</a>`).join(' &middot; ');
     return (
       `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;${font}">` +
@@ -259,23 +248,16 @@
       `<a href="${SITE}" style="text-decoration:none;"><img src="${img}" width="52" height="52" alt="AC" style="display:block;border:0;width:52px;height:52px;"></a></td>` +
       `<td style="vertical-align:top;${font}font-size:13px;line-height:19px;color:${c.text};">` +
       `<span style="font-size:15px;font-weight:bold;color:${c.name};">Antonio Castellucci</span><br>` +
-      `Software engineer<br>${line}${links}</td></tr></table>`
+      `Software engineer<br>${links}</td></tr></table>`
     );
   }
-  const plain = (phone) =>
-    ['Antonio Castellucci', 'Software engineer', phone, 'caste9612.github.io', 'github.com/caste9612', 'linkedin.com/in/antonio-castellucci-2398a419b']
-      .filter(Boolean).join('\n');
+  const plain = ['Antonio Castellucci', 'Software engineer', 'caste9612.github.io', 'github.com/caste9612', 'linkedin.com/in/antonio-castellucci-2398a419b'].join('\n');
 
   const $ = (id) => document.getElementById(id);
-  const phone = () => $('phone').value.trim();
-  function render() {
-    // the previews show the local file; the copied signature points to the published one
-    $('pv-light').innerHTML = signature(phone(), '../public/brand/signature.png');
-    $('pv-dark').innerHTML = signature(phone(), '../public/brand/signature.png', { name: '#e8eaed', text: '#9aa0a6', link: '#8ab4f8' });
-    $('pv-text').textContent = plain(phone());
-  }
-  $('phone').addEventListener('input', render);
-  render();
+  // the previews show the local file; the copied signature points to the published one
+  $('pv-light').innerHTML = signature('../public/brand/signature.png');
+  $('pv-dark').innerHTML = signature('../public/brand/signature.png', { name: '#e8eaed', text: '#9aa0a6', link: '#8ab4f8' });
+  $('pv-text').textContent = plain;
 
   async function copy(html, text) {
     try {
@@ -306,9 +288,9 @@
     el.textContent = ok ? what : 'Copia non riuscita: seleziona la firma qui a fianco e copiala a mano.';
   }
   $('copy-html').addEventListener('click', async () =>
-    said(await copy(signature(phone(), IMG), plain(phone())), 'Firma copiata: ora incollala nelle impostazioni della posta.'));
+    said(await copy(signature(IMG), plain), 'Firma copiata: ora incollala nelle impostazioni della posta.'));
   $('copy-text').addEventListener('click', async () =>
-    said(await copy('', plain(phone())), 'Testo copiato: ora incollalo nella firma del telefono.'));
+    said(await copy('', plain), 'Testo copiato: ora incollalo nella firma del telefono.'));
 
   // is the image of the signature already on the site?
   const probe = new Image();
