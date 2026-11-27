@@ -75,10 +75,11 @@ the site.
 
 ## Colours
 
-Every colour of the site is a token at the top of `src/styles/global.css`: pure black surfaces, the
-amber of Brace as the accent, and the Neptune-blue planet of the home page (its surface and its halo
-have tokens of their own). The SVGs of the header and of the hero and the starfield read the same
-tokens. The colour of each project comes from its icon (`color` in `src/data/projects.ts`).
+Every colour of the site is a token at the top of `src/styles/global.css`: pure black surfaces and
+one colour, the Neptune blue of the planet of the home page, which is also the accent (buttons,
+labels, corners) and the colour of the planet in the logo. The planet's surface and halo have tokens
+of their own. The SVGs of the header and of the hero and the starfield read the same tokens. The
+colour of each project comes from its icon (`color` in `src/data/projects.ts`).
 
 ## Publishing
 

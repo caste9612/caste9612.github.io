@@ -15,12 +15,11 @@
     --soft: #c5c5cc;
     --muted: #8e8e98;
     --blue: #5aa9f0;
-    --accent: #ffa133;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   main { max-width: 1040px; margin: 0 auto; padding: 56px 24px 88px; }
-  a { color: var(--accent); }
+  a { color: var(--blue); }
   code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--soft); }
   .top img { display: block; height: 44px; width: auto; }
   .top p { color: var(--soft); max-width: 70ch; margin: 22px 0 0; }
@@ -46,7 +45,7 @@
   ul.rules { margin: 20px 0 0; padding: 0 0 0 18px; color: var(--soft); max-width: 78ch; }
   ul.rules li { margin-bottom: 6px; }
 
-  .swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
   @media (max-width: 820px) { .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .sw { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
   .sw i { display: block; height: 76px; border-bottom: 1px solid var(--line); }
@@ -74,7 +73,7 @@
   button:hover { filter: brightness(1.12); }
   .status { font-size: 13px; color: var(--muted); min-height: 1.6em; margin: 0; }
   .status.ok { color: #7fd69b; }
-  .status.warn { color: var(--accent); }
+  .status.warn { color: #e8b85c; }
   .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
   @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
   .steps > div { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; background: var(--panel); color: var(--soft); font-size: 14px; }
@@ -154,10 +153,9 @@
   <div class="swatches">
     <div class="sw"><i style="background:#000000"></i><div><b>Nero</b>#000000<br>sfondo</div></div>
     <div class="sw"><i style="background:#ececef"></i><div><b>Chiaro</b>#ececef<br>logo e testi su scuro</div></div>
-    <div class="sw"><i style="background:#5aa9f0"></i><div><b>Azzurro</b>#5aa9f0<br>pianeta su scuro</div></div>
+    <div class="sw"><i style="background:#5aa9f0"></i><div><b>Azzurro</b>#5aa9f0<br>pianeta su scuro, accento del sito</div></div>
     <div class="sw"><i style="background:#2f6fc8"></i><div><b>Blu</b>#2f6fc8<br>pianeta e link su chiaro</div></div>
     <div class="sw"><i style="background:#0b0b0c"></i><div><b>Scuro</b>#0b0b0c<br>logo su chiaro</div></div>
-    <div class="sw"><i style="background:#ffa133"></i><div><b>Ambra</b>#ffa133<br>accento del sito, non nel logo</div></div>
   </div>
 
   <h2>Caratteri</h2>

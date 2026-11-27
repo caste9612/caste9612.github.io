@@ -14,19 +14,19 @@
   --text: #ececef;
   --soft: #c5c5cc;
   --muted: #8e8e98;
-  /* palette: the amber of Brace (accent #ffa133, hover #ffb45c, pressed #e88a1c, text on it
-     #1a1206), as r g b: c1 and c2 are the two ends of the gradients, hi and hi2 the light lines
-     and corners */
-  --c1: 255 161 51;
-  --c2: 232 138 28;
-  --hi: 255 180 92;
-  --hi2: 255 218 170;
-  --accent: #ffa133;
-  --btn-a: #ffa133;
-  --btn-b: #ffa133;
-  --btn-ink: #1a1206;
-  --title-2: #fff2e0;
-  --title-3: #ffc47e;
+  /* palette: the accent is the blue of the planet and of the logo (#5aa9f0, text on it #04101f),
+     as r g b: c1 and c2 are the two ends of the gradients, hi and hi2 the light lines and
+     corners */
+  --c1: 90 169 240;
+  --c2: 47 111 200;
+  --hi: 138 196 250;
+  --hi2: 215 236 255;
+  --accent: #5aa9f0;
+  --btn-a: #5aa9f0;
+  --btn-b: #5aa9f0;
+  --btn-ink: #04101f;
+  --title-2: #e6f4ff;
+  --title-3: #a8d8ff;
   /* the planet at the centre of the orbits (also in the logo), Neptune blue: sun-1..6 its surface,
      pl-1 and pl-2 its halo, pl-hi and pl-hi2 its light bands and rim */
   --sun-1: #e6f4ff;
@@ -41,8 +41,8 @@
   --pl-hi2: 215 236 255;
   /* stars of the starfield, as r,g,b for the canvas: the base colour and two tints */
   --star: 240,240,244;
-  --star-a: 255,214,170;
-  --star-b: 255,196,140;
+  --star-a: 200,224,255;
+  --star-b: 170,205,255;
   --line: rgb(var(--tint) / .10);
   --line-2: rgb(var(--tint) / .18);
   --line-3: rgb(var(--tint) / .30);
