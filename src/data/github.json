@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-08T13:28:32.126Z",
+  "fetchedAt": "2026-11-29T12:50:05.614Z",
   "user": {
     "publicRepos": 17
   },
@@ -51,73 +51,73 @@
     "orbit": {
       "url": "https://github.com/caste9612/Orbit",
       "license": "MIT",
-      "releaseCount": 34,
+      "releaseCount": 36,
       "firstRelease": "2026-06-03T19:35:18Z",
       "latest": {
-        "tag": "v1.6.0",
-        "name": "Orbit v1.6.0 — Orbit on Linux",
-        "date": "2026-11-04T23:25:31Z",
-        "url": "https://github.com/caste9612/Orbit/releases/tag/v1.6.0",
+        "tag": "v1.7.0",
+        "name": "Orbit v1.7.0 — Claude writes, you edit",
+        "date": "2026-11-24T13:57:33Z",
+        "url": "https://github.com/caste9612/Orbit/releases/tag/v1.7.0",
         "assets": [
           {
             "name": "latest.json",
-            "size": 5319,
-            "url": "https://github.com/caste9612/Orbit/releases/download/v1.6.0/latest.json"
+            "size": 5536,
+            "url": "https://github.com/caste9612/Orbit/releases/download/v1.7.0/latest.json"
           },
           {
-            "name": "Orbit-1.6.0-1.x86_64.rpm",
-            "size": 4174936,
-            "url": "https://github.com/caste9612/Orbit/releases/download/v1.6.0/Orbit-1.6.0-1.x86_64.rpm"
+            "name": "Orbit-1.7.0-1.x86_64.rpm",
+            "size": 4236057,
+            "url": "https://github.com/caste9612/Orbit/releases/download/v1.7.0/Orbit-1.7.0-1.x86_64.rpm"
           },
           {
-            "name": "Orbit-1.6.0-1.x86_64.rpm.sig",
+            "name": "Orbit-1.7.0-1.x86_64.rpm.sig",
             "size": 432,
-            "url": "https://github.com/caste9612/Orbit/releases/download/v1.6.0/Orbit-1.6.0-1.x86_64.rpm.sig"
+            "url": "https://github.com/caste9612/Orbit/releases/download/v1.7.0/Orbit-1.7.0-1.x86_64.rpm.sig"
           },
           {
-            "name": "Orbit_1.6.0_amd64.AppImage",
-            "size": 84593144,
-            "url": "https://github.com/caste9612/Orbit/releases/download/v1.6.0/Orbit_1.6.0_amd64.AppImage"
+            "name": "Orbit_1.7.0_amd64.AppImage",
+            "size": 84642296,
+            "url": "https://github.com/caste9612/Orbit/releases/download/v1.7.0/Orbit_1.7.0_amd64.AppImage"
           },
           {
-            "name": "Orbit_1.6.0_amd64.AppImage.sig",
+            "name": "Orbit_1.7.0_amd64.AppImage.sig",
             "size": 436,
-            "url": "https://github.com/caste9612/Orbit/releases/download/v1.6.0/Orbit_1.6.0_amd64.AppImage.sig"
+            "url": "https://github.com/caste9612/Orbit/releases/download/v1.7.0/Orbit_1.7.0_amd64.AppImage.sig"
           },
           {
-            "name": "Orbit_1.6.0_amd64.deb",
-            "size": 4169280,
-            "url": "https://github.com/caste9612/Orbit/releases/download/v1.6.0/Orbit_1.6.0_amd64.deb"
+            "name": "Orbit_1.7.0_amd64.deb",
+            "size": 4231294,
+            "url": "https://github.com/caste9612/Orbit/releases/download/v1.7.0/Orbit_1.7.0_amd64.deb"
           },
           {
-            "name": "Orbit_1.6.0_amd64.deb.sig",
+            "name": "Orbit_1.7.0_amd64.deb.sig",
             "size": 428,
-            "url": "https://github.com/caste9612/Orbit/releases/download/v1.6.0/Orbit_1.6.0_amd64.deb.sig"
+            "url": "https://github.com/caste9612/Orbit/releases/download/v1.7.0/Orbit_1.7.0_amd64.deb.sig"
           },
           {
-            "name": "Orbit_1.6.0_x64-setup.exe",
-            "size": 3404892,
-            "url": "https://github.com/caste9612/Orbit/releases/download/v1.6.0/Orbit_1.6.0_x64-setup.exe"
+            "name": "Orbit_1.7.0_x64-setup.exe",
+            "size": 3460128,
+            "url": "https://github.com/caste9612/Orbit/releases/download/v1.7.0/Orbit_1.7.0_x64-setup.exe"
           },
           {
-            "name": "Orbit_1.6.0_x64-setup.exe.sig",
+            "name": "Orbit_1.7.0_x64-setup.exe.sig",
             "size": 432,
-            "url": "https://github.com/caste9612/Orbit/releases/download/v1.6.0/Orbit_1.6.0_x64-setup.exe.sig"
+            "url": "https://github.com/caste9612/Orbit/releases/download/v1.7.0/Orbit_1.7.0_x64-setup.exe.sig"
           },
           {
-            "name": "Orbit_1.6.0_x64_en-US.msi",
-            "size": 4190208,
-            "url": "https://github.com/caste9612/Orbit/releases/download/v1.6.0/Orbit_1.6.0_x64_en-US.msi"
+            "name": "Orbit_1.7.0_x64_en-US.msi",
+            "size": 4259840,
+            "url": "https://github.com/caste9612/Orbit/releases/download/v1.7.0/Orbit_1.7.0_x64_en-US.msi"
           },
           {
-            "name": "Orbit_1.6.0_x64_en-US.msi.sig",
+            "name": "Orbit_1.7.0_x64_en-US.msi.sig",
             "size": 432,
-            "url": "https://github.com/caste9612/Orbit/releases/download/v1.6.0/Orbit_1.6.0_x64_en-US.msi.sig"
+            "url": "https://github.com/caste9612/Orbit/releases/download/v1.7.0/Orbit_1.7.0_x64_en-US.msi.sig"
           },
           {
             "name": "PKGBUILD",
             "size": 1698,
-            "url": "https://github.com/caste9612/Orbit/releases/download/v1.6.0/PKGBUILD"
+            "url": "https://github.com/caste9612/Orbit/releases/download/v1.7.0/PKGBUILD"
           }
         ]
       }
@@ -125,23 +125,23 @@
     "pulse": {
       "url": "https://github.com/caste9612/Pulse",
       "license": "MIT",
-      "releaseCount": 6,
+      "releaseCount": 8,
       "firstRelease": "2026-05-23T21:32:07Z",
       "latest": {
-        "tag": "v1.3.3",
-        "name": "Pulse v1.3.3",
-        "date": "2026-10-12T14:58:58Z",
-        "url": "https://github.com/caste9612/Pulse/releases/tag/v1.3.3",
+        "tag": "v2.0.0",
+        "name": "Pulse v2.0.0",
+        "date": "2026-11-29T10:45:45Z",
+        "url": "https://github.com/caste9612/Pulse/releases/tag/v2.0.0",
         "assets": [
           {
-            "name": "Pulse-v1.3.3-portable.zip",
-            "size": 5769580,
-            "url": "https://github.com/caste9612/Pulse/releases/download/v1.3.3/Pulse-v1.3.3-portable.zip"
+            "name": "Pulse-v2.0.0-portable.zip",
+            "size": 2687173,
+            "url": "https://github.com/caste9612/Pulse/releases/download/v2.0.0/Pulse-v2.0.0-portable.zip"
           },
           {
-            "name": "Setup-Pulse-v1.3.3.exe",
-            "size": 6101650,
-            "url": "https://github.com/caste9612/Pulse/releases/download/v1.3.3/Setup-Pulse-v1.3.3.exe"
+            "name": "Setup-Pulse-v2.0.0.exe",
+            "size": 4193394,
+            "url": "https://github.com/caste9612/Pulse/releases/download/v2.0.0/Setup-Pulse-v2.0.0.exe"
           }
         ]
       }
@@ -149,28 +149,28 @@
     "prism": {
       "url": "https://github.com/caste9612/Prism",
       "license": "MIT",
-      "releaseCount": 3,
+      "releaseCount": 9,
       "firstRelease": "2026-01-06T22:14:29Z",
       "latest": {
-        "tag": "v2.0.0",
-        "name": "Prism 2.0.0",
-        "date": "2026-11-08T13:26:43Z",
-        "url": "https://github.com/caste9612/Prism/releases/tag/v2.0.0",
+        "tag": "v2.2.8",
+        "name": "Prism 2.2.8",
+        "date": "2026-11-26T11:23:12Z",
+        "url": "https://github.com/caste9612/Prism/releases/tag/v2.2.8",
         "assets": [
           {
             "name": "latest.json",
-            "size": 817,
-            "url": "https://github.com/caste9612/Prism/releases/download/v2.0.0/latest.json"
+            "size": 941,
+            "url": "https://github.com/caste9612/Prism/releases/download/v2.2.8/latest.json"
           },
           {
-            "name": "Prism_2.0.0_x64-setup.exe",
-            "size": 6428090,
-            "url": "https://github.com/caste9612/Prism/releases/download/v2.0.0/Prism_2.0.0_x64-setup.exe"
+            "name": "Prism_2.2.8_x64-setup.exe",
+            "size": 6626307,
+            "url": "https://github.com/caste9612/Prism/releases/download/v2.2.8/Prism_2.2.8_x64-setup.exe"
           },
           {
-            "name": "Prism_2.0.0_x64-setup.exe.sig",
+            "name": "Prism_2.2.8_x64-setup.exe.sig",
             "size": 432,
-            "url": "https://github.com/caste9612/Prism/releases/download/v2.0.0/Prism_2.0.0_x64-setup.exe.sig"
+            "url": "https://github.com/caste9612/Prism/releases/download/v2.2.8/Prism_2.2.8_x64-setup.exe.sig"
           }
         ]
       }

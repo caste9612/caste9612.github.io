@@ -254,8 +254,8 @@ export const projects: Project[] = [
     tagline: { en: 'System monitor widget for Windows.', it: 'Widget di monitoraggio del sistema per Windows.' },
     short: { en: 'System monitor', it: 'Monitor di sistema' },
     summary: {
-      en: 'CPU with one bar per core, RAM, GPU, network, disk and top processes, in a small window that starts with Windows and remembers its position and size.',
-      it: 'CPU con una barra per core, RAM, GPU, rete, disco e processi principali, in una piccola finestra che parte con Windows e ricorda posizione e dimensioni.',
+      en: 'CPU with one bar per core, RAM, GPU, network, disk and top programs, in a small window that starts with Windows and remembers its position and size.',
+      it: 'CPU con una barra per core, RAM, GPU, rete, disco e programmi principali, in una piccola finestra che parte con Windows e ricorda posizione e dimensioni.',
     },
     need: {
       en: 'Keeping an eye on the system without opening Task Manager.',
@@ -266,95 +266,95 @@ export const projects: Project[] = [
       it: 'Gestione attività è grande, non ricorda posizione e dimensioni e va aperto ogni volta.',
     },
     solution: {
-      en: 'A small window that starts with Windows. It shows CPU per core, RAM, GPU, network and disk with graphs of the last minute, and uses about 2% of one core.',
-      it: "Una piccola finestra che parte con Windows. Mostra CPU per core, RAM, GPU, rete e disco con i grafici dell'ultimo minuto, e usa circa il 2% di un core.",
+      en: 'A small window that starts with Windows. It shows CPU per core, RAM, GPU, network and disk with graphs of the last minute, in a native program of under 1 MB that uses about a third of a percent of one core.',
+      it: "Una piccola finestra che parte con Windows. Mostra CPU per core, RAM, GPU, rete e disco con i grafici dell'ultimo minuto, in un programma nativo di meno di 1 MB che usa circa lo 0,3% di un core.",
     },
     intro: {
-      en: 'Pulse is a small window that stays on the desktop and shows live system metrics, each with a graph of the last 60 seconds. It can start with Windows, lives in the system tray and is designed to use as little CPU and memory as possible.',
-      it: "Pulse è una piccola finestra che resta sul desktop e mostra le metriche del sistema in tempo reale, ognuna con il grafico degli ultimi 60 secondi. Può partire con Windows, vive nell'area di notifica ed è pensato per usare meno CPU e memoria possibile.",
+      en: 'Pulse is a small window that stays on the desktop and shows live system metrics, each with its graph. It can start with Windows, lives in the system tray and is designed to use as little CPU and memory as possible: since version 2.0 the panel is a native C++ program that needs no runtime, and the CPU sensors are read by a small helper of its own.',
+      it: "Pulse è una piccola finestra che resta sul desktop e mostra le metriche del sistema in tempo reale, ognuna con il suo grafico. Può partire con Windows, vive nell'area di notifica ed è pensato per usare meno CPU e memoria possibile: dalla versione 2.0 il pannello è un programma nativo in C++ che non richiede runtime, e i sensori della CPU li legge un piccolo programma a parte.",
     },
     features: [
       {
         glyph: 'cpu',
         title: { en: 'CPU and memory', it: 'CPU e memoria' },
         text: {
-          en: 'CPU usage, clock, temperature and power, with one bar per core that shows which processes run on it; RAM split into in use, cached and free in one bar.',
-          it: "Uso della CPU, frequenza, temperatura e consumo, con una barra per core che mostra quali processi ci girano; la RAM divisa in usata, cache e libera in un'unica barra.",
+          en: 'CPU usage, clock, temperature and power, with one bar per logical processor that shows in color which programs run on it; RAM split into in use, modified, cached and free, as in Task Manager.',
+          it: 'Uso della CPU, frequenza, temperatura e consumo, con una barra per processore logico che mostra a colori quali programmi ci girano; la RAM divisa in usata, modificata, cache e libera, come in Gestione attività.',
         },
       },
       {
         glyph: 'gpu',
         title: { en: 'GPU', it: 'GPU' },
         text: {
-          en: 'GPU usage, video memory, temperature, clocks and power, also for integrated GPUs; NVIDIA cards are read directly from the driver.',
-          it: 'Uso della GPU, memoria video, temperatura, frequenze e consumo, anche per le GPU integrate; le schede NVIDIA si leggono direttamente dal driver.',
+          en: 'GPU usage, temperature and video memory, also for integrated GPUs. NVIDIA cards are read through their driver, which adds power and clocks; the others from Windows, as Task Manager does.',
+          it: 'Uso della GPU, temperatura e memoria video, anche per le GPU integrate. Le schede NVIDIA si leggono dal loro driver, che aggiunge consumo e frequenze; le altre da Windows, come fa Gestione attività.',
         },
       },
       {
         glyph: 'network',
         title: { en: 'Network and disk', it: 'Rete e disco' },
         text: {
-          en: 'Download and upload speed, Wi-Fi signal, IP addresses and ping; disk throughput and free space on each drive.',
-          it: 'Velocità di download e upload, segnale Wi-Fi, indirizzi IP e ping; traffico dei dischi e spazio libero su ogni unità.',
+          en: 'Download and upload speed, the Wi-Fi name and signal, IP addresses and ping; read and write speed, and the free space of each drive.',
+          it: 'Velocità di download e upload, nome e segnale del Wi-Fi, indirizzi IP e ping; velocità di lettura e scrittura, e spazio libero di ogni unità.',
         },
       },
       {
         glyph: 'list',
-        title: { en: 'Top processes', it: 'Processi principali' },
+        title: { en: 'Top programs', it: 'Programmi principali' },
         text: {
-          en: 'The six processes using the most CPU and the most memory, updated every five seconds, with a menu to open their folder or end them.',
-          it: 'I sei processi che usano più CPU e più memoria, aggiornati ogni cinque secondi, con un menu per aprirne la cartella o terminarli.',
+          en: 'The six programs using the most CPU and the most memory, every five seconds, with their processes added up ("chrome ×21"), and a menu to open their folder, search them online or end them.',
+          it: 'I sei programmi che usano più CPU e più memoria, ogni cinque secondi, con i loro processi sommati ("chrome ×21"), e un menu per aprirne la cartella, cercarli online o terminarli.',
         },
       },
       {
         glyph: 'pin',
         title: { en: 'Always at hand', it: 'Sempre a portata di mano' },
         text: {
-          en: 'Starts with Windows, remembers its position and size, moves to a corner of the screen or fits its content with one click, and hides in the system tray.',
-          it: "Parte con Windows, ricorda posizione e dimensioni, con un clic va in un angolo dello schermo o si adatta al contenuto, e si nasconde nell'area di notifica.",
+          en: 'Starts with Windows, remembers its position and size, moves to a corner of the screen or fits its content with one click, and hides in the system tray. You choose which sections and drives it shows.',
+          it: "Parte con Windows, ricorda posizione e dimensioni, con un clic va in un angolo dello schermo o si adatta al contenuto, e si nasconde nell'area di notifica. Si sceglie quali sezioni e quali unità mostrare.",
         },
       },
       {
         glyph: 'chart',
-        title: { en: 'Live graphs', it: 'Grafici in tempo reale' },
+        title: { en: 'Graphs', it: 'Grafici' },
         text: {
-          en: 'Every metric has a graph of the last 60 seconds; fast values refresh every second, sensors every two. Dark and light theme.',
-          it: 'Ogni metrica ha il grafico degli ultimi 60 secondi; i valori veloci si aggiornano ogni secondo, i sensori ogni due. Tema scuro e chiaro.',
+          en: 'Every metric has a graph of the last minute, or of the last 5 minutes, 15 minutes or hour. With the mouse on a graph, a line on all five shows the values of that second. Dark and light theme.',
+          it: "Ogni metrica ha il grafico dell'ultimo minuto, o degli ultimi 5 o 15 minuti o dell'ultima ora. Con il mouse su un grafico, una linea su tutti e cinque mostra i valori di quel secondo. Tema scuro e chiaro.",
         },
       },
     ],
     requirements: [
       {
-        en: 'Windows 10 or 11, 64-bit, with the .NET 9 Desktop Runtime. A portable zip is also available.',
-        it: 'Windows 10 o 11 a 64 bit, con il .NET 9 Desktop Runtime. È disponibile anche uno zip portatile.',
+        en: 'Windows 10 (version 1809 or later) or 11, 64-bit. The panel needs nothing else; the helper that reads the CPU sensors needs the .NET 9 Runtime. Installer or portable zip.',
+        it: 'Windows 10 (dalla versione 1809) o 11 a 64 bit. Il pannello non richiede altro; il programma che legge i sensori della CPU richiede il .NET 9 Runtime. Installer o zip portatile.',
       },
       {
-        en: 'CPU temperature and power need administrator rights and the PawnIO driver, the processes on each core administrator rights. The installer can set Pulse to start that way at login and install PawnIO.',
-        it: "Temperatura e consumo della CPU richiedono i permessi di amministratore e il driver PawnIO, i processi su ogni core i permessi di amministratore. L'installer può far partire Pulse così all'accesso e installare PawnIO.",
+        en: "The panel never runs as administrator. CPU temperature, power and the fastest core's clock need administrator rights and the PawnIO driver, the programs on each core administrator rights: the helper reads them, and the installer can start it at login, asking for the rights once, and install PawnIO. The installer is not code-signed yet, so Windows SmartScreen may ask for a confirmation.",
+        it: "Il pannello non gira mai come amministratore. Temperatura, consumo e frequenza del core più veloce richiedono i permessi di amministratore e il driver PawnIO, i programmi su ogni core i permessi di amministratore: li legge il programma dei sensori, che l'installer può far partire all'accesso, chiedendo i permessi una volta sola, e può installare PawnIO. L'installer non è ancora firmato, quindi Windows SmartScreen può chiedere una conferma.",
       },
     ],
-    stack: ['C#', '.NET 9', 'WPF', 'Win32', 'ETW', 'LibreHardwareMonitor', 'NVML'],
+    stack: ['C++', 'Win32', 'Direct2D', 'DirectWrite', 'NVML', 'C#', '.NET 9', 'LibreHardwareMonitor', 'ETW'],
     statedLicense: 'MIT',
     shots: [
       {
         src: pulseDark,
         caption: { en: 'Dark theme', it: 'Tema scuro' },
         alt: {
-          en: 'Pulse running as administrator: CPU with temperature, power and per-core bars colored by process, RAM, GPU, network, disk and top processes',
-          it: 'Pulse da amministratore: CPU con temperatura, consumo e barre per core colorate per processo, RAM, GPU, rete, disco e processi principali',
+          en: 'Pulse with the sensors helper running: CPU with temperature, power and per-core bars colored by program, RAM, GPU, network and disk with mirrored graphs, drives and top programs',
+          it: 'Pulse con il programma dei sensori attivo: CPU con temperatura, consumo e barre per core colorate per programma, RAM, GPU, rete e disco con grafici a specchio, unità e programmi principali',
         },
       },
       {
         src: pulseLight,
         caption: { en: 'Light theme', it: 'Tema chiaro' },
         alt: {
-          en: 'Pulse with the light theme, with its live graphs and the processes using the most CPU and memory',
-          it: 'Pulse con il tema chiaro, con i grafici in tempo reale e i processi che usano più CPU e memoria',
+          en: 'Pulse with the light theme: the five graphs of the last minute, the drives and the programs using the most CPU and memory',
+          it: "Pulse con il tema chiaro: i cinque grafici dell'ultimo minuto, le unità e i programmi che usano più CPU e memoria",
         },
       },
     ],
     shotFit: 'contain',
-    tiles: [{ k: 'platform' }, { k: 'installer', asset: /^setup-pulse.*\.exe$/i }, { k: 'requires', v: '.NET 9' }, { k: 'license' }],
+    tiles: [{ k: 'platform' }, { k: 'installer', asset: /^setup-pulse.*\.exe$/i }, { k: 'program', v: '< 1 MB' }, { k: 'license' }],
   },
   {
     slug: 'prism',
