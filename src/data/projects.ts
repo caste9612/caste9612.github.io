@@ -9,6 +9,7 @@ import orbitGit from '../assets/projects/orbit/git.webp';
 import orbitDocs from '../assets/projects/orbit/docs.webp';
 import orbitSolution from '../assets/projects/orbit/solution.webp';
 import orbitNotifications from '../assets/projects/orbit/notifications.webp';
+import orbitDocuments from '../assets/projects/orbit/documents.webp';
 import pulseIcon from '../assets/projects/pulse/icon.png';
 import pulseDark from '../assets/projects/pulse/dark.webp';
 import pulseLight from '../assets/projects/pulse/light.webp';
@@ -140,8 +141,8 @@ export const projects: Project[] = [
         glyph: 'editor',
         title: { en: 'Editor', it: 'Editor' },
         text: {
-          en: 'CodeMirror 6 with about 140 languages loaded on demand, up to six editor groups in rows and columns, Markdown and HTML preview, images and PDFs. Files changed on disk reload by themselves, and reopen where you left them.',
-          it: 'CodeMirror 6 con circa 140 linguaggi caricati quando servono, fino a sei gruppi di editor in righe e colonne, anteprima di Markdown e HTML, immagini e PDF. I file modificati su disco si ricaricano da soli e si riaprono dove li avevi lasciati.',
+          en: 'CodeMirror 6 with about 140 languages loaded on demand, up to six editor groups, Markdown preview, images and PDFs. The HTML documents Claude writes open in a visual editor, still a preview, and new ones can start from a template. Files changed on disk reload by themselves.',
+          it: "CodeMirror 6 con circa 140 linguaggi caricati quando servono, fino a sei gruppi di editor, anteprima del Markdown, immagini e PDF. I documenti HTML scritti da Claude si aprono in un editor visuale, ancora in anteprima, e i nuovi possono partire da un modello. I file modificati su disco si ricaricano da soli.",
         },
       },
       {
@@ -212,6 +213,14 @@ export const projects: Project[] = [
         alt: {
           en: "Inlay's solution in the Solution view, with projects, dependencies and nested files, two editor groups with reference counts, and a build in the terminal",
           it: 'La solution di Inlay nella vista Solution, con progetti, dipendenze e file annidati, due gruppi di editor con il numero di riferimenti, e una build nel terminale',
+        },
+      },
+      {
+        src: orbitDocuments,
+        caption: { en: 'HTML documents', it: 'Documenti HTML' },
+        alt: {
+          en: "A test report in HTML open in Orbit's visual editor: a two-column section with a chart, and on the side the list of sections and the chart data in a grid",
+          it: "Un rapporto di prova in HTML aperto nell'editor visuale di Orbit: una sezione su due colonne con un grafico, e a lato l'elenco delle sezioni e i dati del grafico in una griglia",
         },
       },
       {
@@ -415,8 +424,8 @@ export const projects: Project[] = [
         glyph: 'copy',
         title: { en: 'Duplicates and similar', it: 'Duplicati e simili' },
         text: {
-          en: 'Identical files across all the disks, found by content in the background at low priority, and photos and videos that look the same even when resized or re-encoded. Copies go to the Recycle Bin, after a check that they have not changed.',
-          it: 'File identici in tutti i dischi, trovati per contenuto in background a bassa priorità, e foto e video che si somigliano anche se ridimensionati o ricodificati. Le copie vanno nel Cestino, dopo un controllo che non siano cambiate.',
+          en: 'Identical files across all the disks, or only the ones you choose, found by content in the background at low priority, and photos and videos that look the same even when resized or re-encoded. Copies and similar files can be deleted: one of each group always stays, and every file is checked again first.',
+          it: 'File identici in tutti i dischi, o solo in quelli che scegli, trovati per contenuto in background a bassa priorità, e foto e video che si somigliano anche se ridimensionati o ricodificati. Copie e file simili si possono eliminare: uno per gruppo resta sempre, e ogni file viene ricontrollato prima.',
         },
       },
       {
@@ -431,8 +440,8 @@ export const projects: Project[] = [
         glyph: 'chart',
         title: { en: 'Disk health', it: 'Salute dei dischi' },
         text: {
-          en: 'The SMART data of the disks, temperature, wear and errors, with their history and a notice when a disk gets worse.',
-          it: 'I dati SMART dei dischi, temperatura, usura ed errori, con il loro storico e un avviso quando un disco peggiora.',
+          en: 'Whether each disk is an SSD or a hard disk, and its SMART data, temperature, wear and errors, with their history and a notice when a disk gets worse. With the login of a ZimaOS NAS, also its RAID and the health of its disks.',
+          it: "Se ogni disco è un SSD o un disco rigido, e i suoi dati SMART, temperatura, usura ed errori, con il loro storico e un avviso quando un disco peggiora. Con l'accesso a un NAS ZimaOS, anche il suo RAID e la salute dei suoi dischi.",
         },
       },
     ],
@@ -453,8 +462,8 @@ export const projects: Project[] = [
         src: prismCatalog,
         caption: { en: 'Catalog', it: 'Catalogo' },
         alt: {
-          en: "Prism's catalog in the dark theme: the totals of files, duplicates and similar groups, and five disks grouped by physical disk, among them a NAS and a backup disk kept in a drawer",
-          it: 'Il catalogo di Prism nel tema scuro: i totali di file, duplicati e gruppi simili, e cinque dischi raggruppati per disco fisico, tra cui un NAS e un disco di backup tenuto in un cassetto',
+          en: "Prism's catalog in the dark theme: the totals of files, duplicates and similar groups, and five disks grouped by physical disk with the kind of each, among them a NAS with its RAID and a backup disk kept in a drawer",
+          it: 'Il catalogo di Prism nel tema scuro: i totali di file, duplicati e gruppi simili, e cinque dischi raggruppati per disco fisico con il tipo di ognuno, tra cui un NAS con il suo RAID e un disco di backup tenuto in un cassetto',
         },
       },
       {
@@ -493,8 +502,8 @@ export const projects: Project[] = [
         src: prismHealth,
         caption: { en: 'Disk health', it: 'Salute del disco' },
         alt: {
-          en: 'The health of a disk from its SMART data: a warning, the replaced sectors, the temperature and the history of the readings',
-          it: 'La salute di un disco dai suoi dati SMART: un avviso, i settori sostituiti, la temperatura e lo storico delle letture',
+          en: 'The health of a hard disk from its SMART data: a warning, the replaced sectors, the temperature and the history of the readings',
+          it: 'La salute di un disco rigido dai suoi dati SMART: un avviso, i settori sostituiti, la temperatura e lo storico delle letture',
         },
       },
     ],

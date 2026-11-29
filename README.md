@@ -33,11 +33,13 @@ npm run check          # type check
 The screenshots show demo data, never personal or work data:
 
 - Orbit: an isolated build on public repositories cloned to a drive letter (no user name in the paths),
-  with real Claude Code chats and, for Activity, transcripts built from the real commits.
+  with real Claude Code chats and, for Activity, transcripts built from the real commits. The HTML
+  documents shot is the one of its README, on a demo project.
 - Inlay: the app's own preview mode on a demo vault.
 - Cove: a clone with only the built-in sounds.
 - Prism: the screenshots of its README, from the simulated backend of its interface.
-- Pulse: the public IP address is blurred.
+- Pulse: the screenshots of its README, drawn off screen with invented data (the public IP address is
+  one reserved for documentation). Older versions in Pulse's history are real captures: don't use them.
 
 When a screenshot is replaced, check it for personal or work data before adding it.
 
