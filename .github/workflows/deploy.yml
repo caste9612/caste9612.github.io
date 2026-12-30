@@ -1,25 +1,71 @@
-# Builds the site, with fresh data from GitHub, and publishes it on GitHub Pages.
+# Builds the site, with fresh data from GitHub, and publishes it on GitHub Pages: at every push, and
+# within the hour when one of the projects has a new release.
 name: Deploy
 
 on:
   push:
     branches: [main]
-  # every night, so that new releases of the projects appear on the site
   schedule:
-    - cron: '23 3 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
+  # The programs whose code is not public: their new releases are copied from the private
+  # repositories to this one (scripts/releases.mjs). Without the secret this job does nothing. If it
+  # fails the site is built all the same, and GitHub sends an email.
+  releases:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      READY: ${{ secrets.RELEASES_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+        if: env.READY == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        if: env.READY == 'true'
+        with:
+          node-version: 24
+      # Only this step is given the token.
+      - run: node scripts/releases.mjs --publish
+        if: env.READY == 'true'
+        env:
+          RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          SITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Every hour: is there a version newer than the ones the site is showing?
+  news:
+    needs: releases
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ github.event_name != 'schedule' || steps.look.outputs.build == 'true' }}
+    steps:
+      - uses: actions/checkout@v7
+        if: github.event_name == 'schedule'
+      - uses: actions/setup-node@v7
+        if: github.event_name == 'schedule'
+        with:
+          node-version: 24
+      - id: look
+        if: github.event_name == 'schedule'
+        run: node scripts/fetch-github.mjs --news https://caste9612.github.io/versions.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   build:
+    needs: news
+    if: ${{ !cancelled() && needs.news.outputs.build == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -37,7 +83,11 @@ jobs:
 
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

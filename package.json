@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "data": "node scripts/fetch-github.mjs",
+    "releases": "node scripts/releases.mjs",
     "build": "node scripts/fetch-github.mjs && astro build",
     "build:offline": "astro build",
     "preview": "astro preview",
