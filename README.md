@@ -28,7 +28,27 @@ npm run check          # type check
 - `src/data/github.json`: versions, dates, download sizes, release counts and licences, written by
   `scripts/fetch-github.mjs` before every build. If GitHub can't be reached, or a repository is not
   public, the data already in the file is kept. A `GITHUB_TOKEN` environment variable is optional.
+- `scripts/hosted.mjs`: the programs whose source code is not public (Stilo, Ledge), marked `closed` in
+  `projects.ts`: see Releases below.
 - `src/assets/`: icons, screenshots and photo, optimised by Astro at build time.
+
+## Releases
+
+The site is built at every push, and within the hour when a project has a new release: every hour the
+deploy workflow compares the versions on GitHub with those the site shows (`/versions.json`) and builds
+it again only if one is newer.
+
+Stilo and Ledge are developed in private repositories. Their installers are offered from the releases of
+this repository, with the program in the tag (`stilo-0.4.3`). `scripts/releases.mjs` copies there what is
+missing, and refuses files that name a folder of the computer they were made on:
+
+```bash
+npm run releases                # say what is missing and check it, without publishing
+npm run releases -- --publish   # copy it, then have the site built again
+```
+
+The deploy workflow does the same every hour when the secret `RELEASES_TOKEN` is there: a fine-grained
+token that can only read the contents of the private repositories.
 
 ## Screenshots
 
@@ -38,6 +58,8 @@ The screenshots show demo data, never personal or work data:
   with real Claude Code chats and, for Activity, transcripts built from the real commits. The HTML
   documents shot is the one of its README, on a demo project.
 - Inlay: the app's own preview mode on a demo vault.
+- Stilo and Ledge: their off-screen capture mode on sample files and made-up windows; for Ledge the
+  screen is put together from the bar and its panels, over a drawn wallpaper.
 - Cove: a clone with only the built-in sounds and invented saved scenes, drawn off screen. The 3D scene is
   cut above the mix, which is already in the other shot.
 - Prism: the screenshots of its README, from the simulated backend of its interface.

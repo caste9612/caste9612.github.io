@@ -154,7 +154,7 @@ export const workshop = {
   color: '#8fb0cc',
   apps: [cnc, sterling],
   // the home page section
-  eyebrow: { en: '02 — Custom software', it: '02 — Su misura' },
+  eyebrow: { en: '03 — Custom software', it: '03 — Su misura' },
   sectionTitle: { en: 'Software for the family company', it: "Software per l'azienda di famiglia" },
   lede: {
     en: "Two programs I wrote for my family's manufacturing company, outside my job: one connects the CNC machines of the workshop, the other is the new management software, and they exchange data. They are not public, because they are made for this workshop, but they can be made available on request: the page says what they do, with screenshots made on invented data.",

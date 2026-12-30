@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-30T10:47:50.488Z",
+  "fetchedAt": "2026-12-30T17:03:58.235Z",
   "user": {
     "publicRepos": 18
   },
@@ -214,6 +214,56 @@
             "name": "Cove-Setup-0.4.0.exe",
             "size": 69694609,
             "url": "https://github.com/caste9612/Cove/releases/download/v0.4.0/Cove-Setup-0.4.0.exe"
+          }
+        ]
+      }
+    },
+    "stilo": {
+      "url": "https://github.com/caste9612/caste9612.github.io",
+      "releasesUrl": "https://github.com/caste9612/caste9612.github.io/releases?q=stilo&expanded=true",
+      "license": null,
+      "releaseCount": 1,
+      "firstRelease": "2026-12-30T17:02:11Z",
+      "latest": {
+        "tag": "v0.4.3",
+        "name": "Stilo 0.4.3",
+        "date": "2026-12-30T17:02:11Z",
+        "url": "https://github.com/caste9612/caste9612.github.io/releases/tag/stilo-0.4.3",
+        "assets": [
+          {
+            "name": "stilo-0.4.3-setup.exe",
+            "size": 1754703,
+            "url": "https://github.com/caste9612/caste9612.github.io/releases/download/stilo-0.4.3/stilo-0.4.3-setup.exe"
+          },
+          {
+            "name": "stilo-0.4.3.zip",
+            "size": 494545,
+            "url": "https://github.com/caste9612/caste9612.github.io/releases/download/stilo-0.4.3/stilo-0.4.3.zip"
+          }
+        ]
+      }
+    },
+    "ledge": {
+      "url": "https://github.com/caste9612/caste9612.github.io",
+      "releasesUrl": "https://github.com/caste9612/caste9612.github.io/releases?q=ledge&expanded=true",
+      "license": null,
+      "releaseCount": 1,
+      "firstRelease": "2026-12-30T17:02:16Z",
+      "latest": {
+        "tag": "v0.7.9",
+        "name": "Ledge 0.7.9",
+        "date": "2026-12-30T17:02:16Z",
+        "url": "https://github.com/caste9612/caste9612.github.io/releases/tag/ledge-0.7.9",
+        "assets": [
+          {
+            "name": "ledge-0.7.9-setup.exe",
+            "size": 1607271,
+            "url": "https://github.com/caste9612/caste9612.github.io/releases/download/ledge-0.7.9/ledge-0.7.9-setup.exe"
+          },
+          {
+            "name": "ledge-0.7.9.zip",
+            "size": 520276,
+            "url": "https://github.com/caste9612/caste9612.github.io/releases/download/ledge-0.7.9/ledge-0.7.9.zip"
           }
         ]
       }

@@ -33,6 +33,16 @@ import inlayMosaic from '../assets/projects/inlay/mosaic.webp';
 import inlayMosaicNear from '../assets/projects/inlay/mosaic-near.webp';
 import inlaySearch from '../assets/projects/inlay/search.webp';
 import inlayMove from '../assets/projects/inlay/move.webp';
+import stiloIcon from '../assets/projects/stilo/icon.png';
+import stiloCode from '../assets/projects/stilo/code.webp';
+import stiloNote from '../assets/projects/stilo/note.webp';
+import stiloSearch from '../assets/projects/stilo/search.webp';
+import stiloCommands from '../assets/projects/stilo/commands.webp';
+import ledgeIcon from '../assets/projects/ledge/icon.png';
+import ledgeLauncher from '../assets/projects/ledge/launcher.webp';
+import ledgeZones from '../assets/projects/ledge/zones.webp';
+import ledgeVolume from '../assets/projects/ledge/volume.webp';
+import ledgeKeys from '../assets/projects/ledge/keys.webp';
 
 export interface Feature {
   glyph: GlyphName;
@@ -54,6 +64,7 @@ export type Tile =
   | { k: 'installation'; v: 'notNeeded' }
   | { k: 'runtime'; v: 'included' }
   | { k: 'license' }
+  | { k: 'source' }
   | { k: 'releases' };
 
 export interface Project {
@@ -66,6 +77,8 @@ export interface Project {
   squareIcon?: boolean;
   /** shown large on the home page */
   main?: boolean;
+  /** free to download, but its source code is not public: it has its own section on the home page */
+  closed?: boolean;
   /** kind of application, for search engines (schema.org applicationCategory) */
   category: 'DeveloperApplication' | 'UtilitiesApplication' | 'MultimediaApplication';
   platform: Text;
@@ -876,8 +889,267 @@ export const projects: Project[] = [
     shotFit: 'contain',
     tiles: [{ k: 'platform' }, { k: 'installer', asset: /win-setup\.exe$/i }, { k: 'requires', v: '.NET 10' }, { k: 'license' }],
   },
+  {
+    slug: 'stilo',
+    closed: true,
+    category: 'UtilitiesApplication',
+    name: 'Stilo',
+    color: '#e5a13a',
+    icon: stiloIcon,
+    platform: { en: 'Windows 11', it: 'Windows 11' },
+    downloadFor: { en: 'Windows', it: 'Windows' },
+    tagline: { en: 'A text editor for notes and code.', it: 'Un editor di testo per note e codice.' },
+    short: { en: 'Text editor', it: 'Editor di testo' },
+    summary: {
+      en: 'Opens on a blank page ready to write on and brings back the files of the last time. Notes wrap and count their words; code has its syntax, indent guides and search.',
+      it: "Si apre con un foglio pronto e riapre i file dell'ultima volta. Le note vanno a capo e contano le parole; il codice ha la sintassi, le guide di rientro e la ricerca.",
+    },
+    need: {
+      en: 'Writing a note or looking at a source file without opening a full editor.',
+      it: 'Scrivere una nota o guardare un file di codice senza aprire un editor completo.',
+    },
+    problem: {
+      en: 'For a quick note or a look at a source file, a full editor is a lot to open and Notepad is not enough.',
+      it: 'Per una nota veloce o uno sguardo a un file di codice, un editor completo è troppo da aprire e il Blocco note è troppo poco.',
+    },
+    solution: {
+      en: 'A small editor that opens on a blank page, keeps notes and code in the same window, and brings back what was not saved if Windows closes.',
+      it: 'Un editor piccolo che si apre su un foglio pronto, tiene note e codice nella stessa finestra e, se Windows si chiude, riporta anche ciò che non era salvato.',
+    },
+    intro: {
+      en: 'Stilo is a text editor for Windows, written in C++ on a framework of my own. It started as a way to try the framework on a real application.',
+      it: "Stilo è un editor di testo per Windows, scritto in C++ su un mio framework. È nato per provare il framework con un'applicazione vera.",
+    },
+    features: [
+      {
+        glyph: 'list',
+        title: { en: 'Notes', it: 'Note' },
+        text: {
+          en: 'A paragraph wraps at the width of the window and the status bar counts the words. A new note is one click or Ctrl+N away.',
+          it: 'Un paragrafo va a capo alla larghezza della finestra e la barra di stato conta le parole. Una nota nuova è a un clic, o a Ctrl+N.',
+        },
+      },
+      {
+        glyph: 'editor',
+        title: { en: 'Code', it: 'Codice' },
+        text: {
+          en: 'C and C++, PowerShell, CMake, Markdown and JSON, with the syntax told apart by tone and weight rather than by color, indent guides and the folders on the left.',
+          it: 'C e C++, PowerShell, CMake, Markdown e JSON, con la sintassi distinta per tono e peso e non per colore, le guide di rientro e le cartelle a sinistra.',
+        },
+      },
+      {
+        glyph: 'search',
+        title: { en: 'Search in the file', it: 'Ricerca nel file' },
+        text: {
+          en: 'The matches are outlined in the text and marked along the whole scroll bar, with their number.',
+          it: 'I risultati sono bordati nel testo e segnati lungo tutta la barra di scorrimento, con il loro numero.',
+        },
+      },
+      {
+        glyph: 'undo',
+        title: { en: 'Unsaved text comes back', it: 'Il testo non salvato torna' },
+        text: {
+          en: 'If Windows closes with text that was not saved, the text is there again the next time Stilo starts.',
+          it: "Se Windows si chiude con del testo non salvato, all'avvio dopo il testo è di nuovo lì.",
+        },
+      },
+      {
+        glyph: 'refresh',
+        title: { en: 'Files changed elsewhere', it: 'File cambiati da altri' },
+        text: {
+          en: 'A file changed by another program is updated by itself. If it was also edited in Stilo, Stilo asks before writing over it.',
+          it: 'Un file cambiato da un altro programma si aggiorna da solo. Se era stato modificato anche in Stilo, Stilo chiede prima di scriverci sopra.',
+        },
+      },
+      {
+        glyph: 'keys',
+        title: { en: 'Commands by name', it: 'Comandi per nome' },
+        text: {
+          en: 'Ctrl+Shift+P or F1, and a few letters of the command. Ctrl and the wheel make the text larger, and there are six typefaces to choose from.',
+          it: 'Ctrl+Maiusc+P o F1, e qualche lettera del comando. Con Ctrl e la rotella il testo si ingrandisce, e i caratteri tra cui scegliere sono sei.',
+        },
+      },
+    ],
+    requirements: [
+      {
+        en: 'Windows 11, with nothing else to install. The interface is in Italian only. Files up to 256 MB; the search works on the open file, not on a whole folder.',
+        it: "Windows 11, senza altro da installare. L'interfaccia è solo in italiano. File fino a 256 MB; la ricerca è nel file aperto, non in una cartella intera.",
+      },
+      {
+        en: 'The installer works for the current user, without administrator rights; the zip runs from any folder. The program is not code-signed: Windows shows a warning the first time, and with Smart App Control on it may not start. New versions are downloaded by hand.',
+        it: "L'installer lavora per l'utente corrente, senza permessi di amministratore; lo zip si avvia da qualsiasi cartella. Il programma non è firmato: al primo avvio Windows mostra un avviso, e con il Controllo intelligente delle app acceso può non partire. Le versioni nuove si scaricano a mano.",
+      },
+    ],
+    stack: ['C++23', 'Win32', 'Direct3D 11', 'DirectWrite'],
+    shots: [
+      {
+        src: stiloCode,
+        caption: { en: 'Code', it: 'Codice' },
+        alt: {
+          en: 'Stilo with a C++ file of a sample project: the folders on the left, keywords in a heavier weight, comments in grey and an amber mark on the current line',
+          it: 'Stilo con un file C++ di un progetto di prova: le cartelle a sinistra, le parole del linguaggio più pesanti, i commenti in grigio e un segno ambra sulla riga corrente',
+        },
+      },
+      {
+        src: stiloNote,
+        caption: { en: 'Note', it: 'Nota' },
+        alt: {
+          en: 'A note in Markdown that wraps at the width of the window, with the number of words in the status bar',
+          it: 'Una nota in Markdown che va a capo alla larghezza della finestra, con il numero di parole nella barra di stato',
+        },
+      },
+      {
+        src: stiloSearch,
+        caption: { en: 'Search', it: 'Ricerca' },
+        alt: {
+          en: 'A search in the file: the second of 17 matches is highlighted, the others are outlined and marked along the scroll bar',
+          it: 'Una ricerca nel file: il secondo di 17 risultati è evidenziato, gli altri sono bordati e segnati lungo la barra di scorrimento',
+        },
+      },
+      {
+        src: stiloCommands,
+        caption: { en: 'Commands', it: 'Comandi' },
+        alt: {
+          en: 'The search of the commands: two letters list five commands with their shortcuts',
+          it: 'La ricerca dei comandi: due lettere elencano cinque comandi con le loro scorciatoie',
+        },
+      },
+    ],
+    shotFit: 'cover',
+    tiles: [{ k: 'platform' }, { k: 'installer', asset: /setup\.exe$/ }, { k: 'runtime', v: 'included' }, { k: 'source' }],
+  },
+  {
+    slug: 'ledge',
+    closed: true,
+    category: 'UtilitiesApplication',
+    name: 'Ledge',
+    color: '#e5a13a',
+    icon: ledgeIcon,
+    platform: { en: 'Windows 11', it: 'Windows 11' },
+    downloadFor: { en: 'Windows', it: 'Windows' },
+    tagline: { en: 'A bar in place of the Windows taskbar.', it: 'Una barra al posto di quella di Windows.' },
+    short: { en: 'Taskbar replacement', it: 'Al posto della barra di Windows' },
+    summary: {
+      en: 'A 32-pixel bar on every screen with windows, desktops, zones, tray icons and volume, plus a launcher and the keyboard shortcuts.',
+      it: 'Una barra alta 32 pixel su ogni schermo, con finestre, scrivanie, zone, icone di notifica e volume, più un lanciatore e le scorciatoie da tastiera.',
+    },
+    need: {
+      en: 'Windows, desktops, zones and shortcuts in one program instead of a bar with scripts around it.',
+      it: 'Finestre, scrivanie, zone e scorciatoie in un solo programma, invece di una barra con attorno degli script.',
+    },
+    problem: {
+      en: 'In place of the Windows taskbar I used another program with several scripts around it: to hide the real taskbar, for the tray icons, for the VPN and for the keyboard shortcuts.',
+      it: "Al posto della barra di Windows usavo un altro programma con diversi script attorno: per nascondere quella vera, per le icone dell'area di notifica, per la VPN e per le scorciatoie da tastiera.",
+    },
+    solution: {
+      en: 'One bar that does all of this by itself, one for each screen, with a launcher and zones for the windows. When nothing changes it does not redraw.',
+      it: 'Una barra sola che fa tutto questo da sé, una per ogni schermo, con un lanciatore e le zone per le finestre. Quando non cambia nulla non ridisegna.',
+    },
+    intro: {
+      en: 'Ledge takes the place of the Windows taskbar. It is made of islands, with the desktop showing between them, and it is written in C++ on the same framework as Stilo. I use it every day, but it is still a trial version.',
+      it: 'Ledge prende il posto della barra di Windows. È fatta a isole, con il desktop che si vede tra una e l\'altra, ed è scritta in C++ sullo stesso framework di Stilo. La uso ogni giorno, ma è ancora una versione di prova.',
+    },
+    features: [
+      {
+        glyph: 'pin',
+        title: { en: 'Windows and programs', it: 'Finestre e programmi' },
+        text: {
+          en: 'Pinned programs and the open windows of that screen, as icons in muted tones: the color stays on the one in front and on those asking for attention. Resting the pointer shows the name, then a preview.',
+          it: "I programmi fissati e le finestre aperte di quello schermo, con le icone in tono: il colore resta a quella davanti e a quelle che chiamano. Fermando il puntatore compaiono il nome e poi l'anteprima.",
+        },
+      },
+      {
+        glyph: 'board',
+        title: { en: 'Zones', it: 'Zone' },
+        text: {
+          en: 'Each screen is divided into zones, with ready layouts or drawn by hand. Dragging a window with Shift puts it in a zone, and a program opened again goes back to its own.',
+          it: 'Ogni schermo è diviso in zone, con disposizioni pronte o disegnate a mano. Trascinando una finestra con Shift la si mette in una zona, e un programma riaperto torna nella sua.',
+        },
+      },
+      {
+        glyph: 'search',
+        title: { en: 'Launcher', it: 'Lanciatore' },
+        text: {
+          en: 'The Windows key opens it: programs, settings, session commands, browser bookmarks, sums, and with a prefix files and the web.',
+          it: 'Si apre con il tasto Windows: programmi, impostazioni, comandi della sessione, segnalibri del browser, calcoli e, con un prefisso, i file e il web.',
+        },
+      },
+      {
+        glyph: 'keys',
+        title: { en: 'Shortcuts', it: 'Scorciatoie' },
+        text: {
+          en: 'Windows+H lists every shortcut, for desktops, windows, zones and programs. A click on a row changes its keys, and the change takes effect at once.',
+          it: 'Windows+H elenca tutte le scorciatoie, per scrivanie, finestre, zone e programmi. Un clic su una riga ne cambia i tasti, e il cambio vale subito.',
+        },
+      },
+      {
+        glyph: 'preset',
+        title: { en: 'Status and volume', it: 'Stato e volume' },
+        text: {
+          en: 'Network, Bluetooth, microphone and volume, also for each program, the track that is playing, notifications, the calendar and your own commands, such as a VPN.',
+          it: 'Rete, Bluetooth, microfono e volume, anche di ogni programma, il brano in ascolto, le notifiche, il calendario e i propri comandi, come una VPN.',
+        },
+      },
+      {
+        glyph: 'tray',
+        title: { en: 'Tray icons', it: 'Icone di notifica' },
+        text: {
+          en: "The icons of the programs in the notification area, in their colors, with the same clicks as on the Windows taskbar.",
+          it: "Le icone dei programmi nell'area di notifica, a colori, con gli stessi clic della barra di Windows.",
+        },
+      },
+    ],
+    requirements: [
+      {
+        en: 'Windows 11, with nothing else to install. The interface is in Italian only. While it runs, Ledge hides the Windows taskbar, which comes back when Ledge closes: press Windows + R and run %LOCALAPPDATA%\\Programs\\Ledge\\ledge.exe quit. To show the tray icons it loads a small library into Explorer.',
+        it: "Windows 11, senza altro da installare. L'interfaccia è solo in italiano. Mentre è aperta, Ledge nasconde la barra di Windows, che torna quando Ledge si chiude: si preme Windows + R e si esegue %LOCALAPPDATA%\\Programs\\Ledge\\ledge.exe quit. Per mostrare le icone di notifica carica una piccola libreria dentro Explorer.",
+      },
+      {
+        en: 'It installs for the current user, without administrator rights, and is removed from the Windows settings. The program is not code-signed: Windows shows a warning the first time, and with Smart App Control on it may not start. In use on two screens it takes about 28 MB of memory (0.7.8).',
+        it: "Si installa per l'utente corrente, senza permessi di amministratore, e si toglie dalle impostazioni di Windows. Il programma non è firmato: al primo avvio Windows mostra un avviso, e con il Controllo intelligente delle app acceso può non partire. In uso su due schermi occupa circa 28 MB di memoria (0.7.8).",
+      },
+    ],
+    stack: ['C++23', 'Win32', 'Direct3D 11', 'DirectWrite', 'WinRT'],
+    shots: [
+      {
+        src: ledgeLauncher,
+        caption: { en: 'Bar and launcher', it: 'Barra e lanciatore' },
+        alt: {
+          en: 'A sample screen with the Ledge bar along the bottom and the launcher in the middle, listing programs and settings for the letter c',
+          it: 'Uno schermo di prova con la barra di Ledge in basso e il lanciatore al centro, con i programmi e le impostazioni per la lettera c',
+        },
+      },
+      {
+        src: ledgeZones,
+        caption: { en: 'Zones', it: 'Zone' },
+        alt: {
+          en: 'The three zones of a screen while a window is dragged with Shift: the wide one in the middle is lit',
+          it: 'Le tre zone di uno schermo mentre si trascina una finestra con Shift: quella larga al centro è illuminata',
+        },
+      },
+      {
+        src: ledgeVolume,
+        caption: { en: 'Volume', it: 'Volume' },
+        alt: {
+          en: 'The right half of the bar with the volume of each program open above it',
+          it: 'La metà destra della barra con il volume di ogni programma aperto sopra',
+        },
+      },
+      {
+        src: ledgeKeys,
+        caption: { en: 'Shortcuts', it: 'Scorciatoie' },
+        alt: {
+          en: 'The panel with all the shortcuts, grouped by launcher, zones, programs, desktops and windows',
+          it: 'Il pannello con tutte le scorciatoie, divise tra lanciatore, zone, programmi, scrivanie e finestre',
+        },
+      },
+    ],
+    shotFit: 'cover',
+    tiles: [{ k: 'platform' }, { k: 'installer', asset: /setup\.exe$/ }, { k: 'runtime', v: 'included' }, { k: 'source' }],
+  },
 ];
 
-export const mainProjects = projects.filter((p) => p.main);
-export const otherProjects = projects.filter((p) => !p.main);
+export const mainProjects = projects.filter((p) => p.main && !p.closed);
+export const otherProjects = projects.filter((p) => !p.main && !p.closed);
+export const closedProjects = projects.filter((p) => p.closed);
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);

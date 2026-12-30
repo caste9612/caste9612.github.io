@@ -16,7 +16,7 @@ const port = 4329;
 const only = process.argv.slice(2);
 const pages = [
   { name: 'home', path: '' },
-  ...['orbit', 'pulse', 'prism', 'argus', 'cove', 'inlay'].map((slug) => ({ name: slug, path: `projects/${slug}/` })),
+  ...['orbit', 'pulse', 'prism', 'argus', 'cove', 'inlay', 'stilo', 'ledge'].map((slug) => ({ name: slug, path: `projects/${slug}/` })),
   { name: 'workshop', path: 'workshop/' },
 ].filter((p) => only.length === 0 || only.includes(p.name));
 const langs = { en: '', it: 'it/' };

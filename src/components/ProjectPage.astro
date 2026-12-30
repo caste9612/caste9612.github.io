@@ -10,7 +10,7 @@ import Glyph from './Glyph.astro';
 import Icon from './Icon.astro';
 import { projects, type Project, type Tile } from '../data/projects';
 import { person } from '../data/site';
-import { assetSize, releaseTitle, repo } from '../lib/github';
+import { assetSize, downloadUrl, releasesUrl, releaseTitle, repo } from '../lib/github';
 import { formatDate, formatMonth, formatSize, version } from '../lib/format';
 import { ui, url, type Lang } from '../i18n/ui';
 
@@ -34,6 +34,7 @@ const tileLabel: Record<Tile['k'], string> = {
   installation: t.installation,
   runtime: t.runtime,
   license: t.license,
+  source: t.sourceLabel,
   releases: t.releases,
 };
 
@@ -55,13 +56,15 @@ function tileValue(tile: Tile): string | null {
       return t.included;
     case 'license':
       return license;
+    case 'source':
+      return p.closed ? t.notPublic : t.source;
     case 'releases':
       return String(gh.releaseCount);
   }
 }
 
 const tiles = p.tiles.map((tile) => ({ k: tileLabel[tile.k], v: tileValue(tile) })).filter((x) => x.v !== null);
-const meta = [latest && version(latest.tag), latest && formatDate(lang, latest.date), p.platform[lang], license && t.licenseName(license)].filter(Boolean).join(' · ');
+const meta = [latest && version(latest.tag), latest && formatDate(lang, latest.date), p.platform[lang], p.closed ? t.freeDownload : license && t.licenseName(license)].filter(Boolean).join(' · ');
 const title = latest ? releaseTitle(latest) : null;
 const others = projects.filter((o) => o.slug !== p.slug);
 
@@ -81,12 +84,12 @@ const jsonLd = {
   ...(shot && { screenshot: new URL(shot.src, Astro.site).href }),
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-  downloadUrl: `${gh.url}/releases/latest`,
+  downloadUrl: downloadUrl(p.slug),
   author: { '@type': 'Person', '@id': `${Astro.site}#person`, name: person.name, url: Astro.site?.href },
 };
 ---
 
-<Base lang={lang} title={t.titleProject(p.name, p.short[lang])} description={t.metaProject(p.name, p.tagline[lang])} path={`projects/${p.slug}`} accent={p.color} jsonLd={jsonLd} ogImage={{ src: `/og/${p.slug}-${lang}.jpg`, alt: `${p.name}: ${p.tagline[lang]}` }}>
+<Base lang={lang} title={t.titleProject(p.name, p.short[lang])} description={(p.closed ? t.metaClosed : t.metaProject)(p.name, p.tagline[lang])} path={`projects/${p.slug}`} accent={p.color} jsonLd={jsonLd} ogImage={{ src: `/og/${p.slug}-${lang}.jpg`, alt: `${p.name}: ${p.tagline[lang]}` }}>
   <section class="p-hero" aria-labelledby="p-title" data-starfield data-animated>
     <Starfield />
     <div class="nebula" aria-hidden="true"></div>
@@ -99,8 +102,8 @@ const jsonLd = {
       <p class="p-tl">{p.tagline[lang]}</p>
       <p class="p-meta">{meta}</p>
       <div class:list={['ctas', p.shots.length === 0 && 'last']}>
-        <a class="btn primary brk" href={`${gh.url}/releases/latest`}><Icon name="download" />{t.downloadFor(p.downloadFor[lang])}</a>
-        <a class="btn brk" href={gh.url}><Icon name="code" />{t.source}</a>
+        <a class="btn primary brk" href={downloadUrl(p.slug)}><Icon name="download" />{t.downloadFor(p.downloadFor[lang])}</a>
+        {!p.closed && <a class="btn brk" href={gh.url}><Icon name="code" />{t.source}</a>}
       </div>
       {p.shots.length > 0 && <Gallery project={p} lang={lang} />}
     </div>
@@ -170,8 +173,8 @@ const jsonLd = {
             <span class="k">{t.latestRelease}</span>
             <span class="v">{version(latest.tag)} · {formatDate(lang, latest.date)}</span>
             {title && <p class="t">{title}</p>}
-            {gh.firstRelease && <p class="n">{t.releasesSince(gh.releaseCount, formatMonth(lang, gh.firstRelease))}</p>}
-            <a class="btn brk" href={`${gh.url}/releases`}>{t.allReleases}<Icon name="external" /></a>
+            {gh.firstRelease && (!p.closed || gh.releaseCount > 1) && <p class="n">{t.releasesSince(gh.releaseCount, formatMonth(lang, gh.firstRelease))}</p>}
+            <a class="btn brk" href={releasesUrl(p.slug)}>{t.allReleases}<Icon name="external" /></a>
           </div>
         )
       }

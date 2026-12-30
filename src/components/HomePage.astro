@@ -13,7 +13,7 @@ import Glyph from './Glyph.astro';
 import WorkshopCard from './WorkshopCard.astro';
 import { workshop } from '../data/workshop';
 import photo from '../assets/about/photo.jpg';
-import { mainProjects, otherProjects, projects } from '../data/projects';
+import { closedProjects, mainProjects, otherProjects, projects } from '../data/projects';
 import { person, about, experience, education, skills } from '../data/site';
 import { publicRepos, repo } from '../lib/github';
 import { formatDate, version } from '../lib/format';
@@ -113,6 +113,15 @@ const jsonLd = {
         <span class="repos-mark" aria-hidden="true"><Icon name="github" /></span>
         {publicRepos && <p>{t.repos(publicRepos)}</p>}
         <a class="btn brk" href={person.githubRepos}>github.com/caste9612<Icon name="external" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="free" class="section" aria-labelledby="free-title" data-animated>
+    <div class="wrap">
+      <SectionHead eyebrow={t.closedEyebrow} title={t.closedTitle} id="free-title" lede={t.closedLede} />
+      <div class="main-grid">
+        {closedProjects.map((p, i) => <ProjectMain project={p} lang={lang} delay={i ? '.12s' : undefined} />)}
       </div>
     </div>
   </section>

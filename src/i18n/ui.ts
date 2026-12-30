@@ -36,6 +36,11 @@ interface Strings {
   details: string;
   detailsOf: (name: string) => string;
   repos: (n: number) => string;
+  closedEyebrow: string;
+  closedTitle: string;
+  closedLede: string;
+  sourceLabel: string;
+  notPublic: string;
   aboutEyebrow: string;
   aboutTitle: string;
   experience: string;
@@ -54,6 +59,8 @@ interface Strings {
   projects: string;
   titleProject: (name: string, short: string) => string;
   metaProject: (name: string, tagline: string) => string;
+  metaClosed: (name: string, tagline: string) => string;
+  freeDownload: string;
   whyTitle: string;
   problemLabel: string;
   solutionLabel: string;
@@ -97,9 +104,9 @@ export const ui: Record<Lang, Strings> = {
     langLabel: 'Language',
     menu: 'Menu',
     titleHome: 'Antonio Castellucci — Software engineer',
-    metaHome: 'Antonio Castellucci, software engineer in R&D. Open-source desktop software: free to download, with source code on GitHub.',
+    metaHome: 'Antonio Castellucci, software engineer in R&D. Desktop software, most of it open source: free to download, with source code on GitHub.',
     heroRole: 'Software engineer, R&D — Tuscany, Italy',
-    heroLede: "I work on software for laboratory automation and digital pathology. Here I publish the open-source tools I build in my spare time, and the software I wrote for my family's company.",
+    heroLede: "I work on software for laboratory automation and digital pathology. Here I publish the tools I build in my spare time, most of them open source, and the software I wrote for my family's company.",
     ctaProjects: 'Projects',
     ctaContact: 'Contact',
     roLocation: 'Location',
@@ -115,14 +122,20 @@ export const ui: Record<Lang, Strings> = {
     details: 'Details',
     detailsOf: (name) => `Details about ${name}`,
     repos: (n) => `${n} public repositories on GitHub, including university projects.`,
-    aboutEyebrow: '03 — About',
+    closedEyebrow: '02 — Free programs',
+    closedTitle: 'Free, source not public',
+    closedLede:
+      'Two programs for Windows written in C++ on a framework of my own, which uses only what is already in Windows. Both are free to download; the source code of the programs and of the framework is not public.',
+    sourceLabel: 'Source code',
+    notPublic: 'Not public',
+    aboutEyebrow: '04 — About',
     aboutTitle: 'About',
     experience: 'Experience',
     education: 'Education',
     skills: 'Skills',
     areas: 'Areas of work',
     today: 'Today',
-    contactEyebrow: '04 — Contact',
+    contactEyebrow: '05 — Contact',
     contactTitle: 'Contact',
     contactText: 'For questions about the projects, you can write to me by email or on LinkedIn.',
     showEmail: 'Show email address',
@@ -133,6 +146,8 @@ export const ui: Record<Lang, Strings> = {
     projects: 'Projects',
     titleProject: (name, short) => `${name} — ${short} | Antonio Castellucci`,
     metaProject: (name, tagline) => `${name}: ${tagline} Free download, source code on GitHub.`,
+    metaClosed: (name, tagline) => `${name}: ${tagline} Free download.`,
+    freeDownload: 'free download',
     whyTitle: 'The problem and the solution',
     problemLabel: 'The problem',
     solutionLabel: 'The solution',
@@ -174,9 +189,9 @@ export const ui: Record<Lang, Strings> = {
     langLabel: 'Lingua',
     menu: 'Menu',
     titleHome: 'Antonio Castellucci — Ingegnere informatico',
-    metaHome: 'Antonio Castellucci, ingegnere informatico in R&D. Software desktop open source: si scarica gratis e il codice è su GitHub.',
+    metaHome: 'Antonio Castellucci, ingegnere informatico in R&D. Software desktop, quasi tutto open source: si scarica gratis e il codice è su GitHub.',
     heroRole: 'Ingegnere informatico, R&D — Toscana',
-    heroLede: "Mi occupo di software per l'automazione di laboratorio e la patologia digitale. Qui pubblico gli strumenti open source che sviluppo nel tempo libero, e il software che ho scritto per l'azienda di famiglia.",
+    heroLede: "Mi occupo di software per l'automazione di laboratorio e la patologia digitale. Qui pubblico gli strumenti che sviluppo nel tempo libero, quasi tutti open source, e il software che ho scritto per l'azienda di famiglia.",
     ctaProjects: 'Progetti',
     ctaContact: 'Contatti',
     roLocation: 'Posizione',
@@ -192,14 +207,20 @@ export const ui: Record<Lang, Strings> = {
     details: 'Dettagli',
     detailsOf: (name) => `Dettagli su ${name}`,
     repos: (n) => `${n} repository pubblici su GitHub, compresi i progetti dell'università.`,
-    aboutEyebrow: '03 — Chi sono',
+    closedEyebrow: '02 — Programmi gratuiti',
+    closedTitle: 'Gratuiti, codice non pubblico',
+    closedLede:
+      "Due programmi per Windows scritti in C++ su un mio framework, che usa solo ciò che c'è già in Windows. Si scaricano gratis; il codice dei programmi e del framework non è pubblico.",
+    sourceLabel: 'Codice',
+    notPublic: 'Non pubblico',
+    aboutEyebrow: '04 — Chi sono',
     aboutTitle: 'Chi sono',
     experience: 'Esperienza',
     education: 'Formazione',
     skills: 'Competenze',
     areas: 'Aree di lavoro',
     today: 'Oggi',
-    contactEyebrow: '04 — Contatti',
+    contactEyebrow: '05 — Contatti',
     contactTitle: 'Contatti',
     contactText: 'Per domande sui progetti puoi scrivermi per email o su LinkedIn.',
     showEmail: 'Mostra indirizzo email',
@@ -210,6 +231,8 @@ export const ui: Record<Lang, Strings> = {
     projects: 'Progetti',
     titleProject: (name, short) => `${name} — ${short} | Antonio Castellucci`,
     metaProject: (name, tagline) => `${name}: ${tagline} Si scarica gratis, il codice è su GitHub.`,
+    metaClosed: (name, tagline) => `${name}: ${tagline} Si scarica gratis.`,
+    freeDownload: 'gratuito',
     whyTitle: 'Il problema e la soluzione',
     problemLabel: 'Il problema',
     solutionLabel: 'La soluzione',
