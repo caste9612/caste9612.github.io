@@ -635,8 +635,7 @@ export const projects: Project[] = [
     color: '#ff8a3d',
     icon: coveIcon,
     platform: { en: 'Windows and Linux', it: 'Windows e Linux' },
-    // Windows only while the latest release has no AppImage (Linux is still at 0.3.1)
-    downloadFor: { en: 'Windows', it: 'Windows' },
+    downloadFor: { en: 'Windows and Linux', it: 'Windows e Linux' },
     tagline: {
       en: 'System-tray player for background audio.',
       it: "Player nell'area di notifica per l'audio di sottofondo.",
@@ -710,8 +709,8 @@ export const projects: Project[] = [
     ],
     requirements: [
       {
-        en: 'Windows 10 or 11, 64-bit, with an installer that does not need administrator rights. Linux x86_64 with glibc 2.34 or newer and a system tray (GNOME needs the AppIndicator extension), as an AppImage: for now it is version 0.3.1, among the releases on GitHub, without the 3D and the saved scenes.',
-        it: "Windows 10 o 11 a 64 bit, con un installer che non richiede i permessi di amministratore. Linux x86_64 con glibc 2.34 o più recente e un'area di notifica (GNOME richiede l'estensione AppIndicator), come AppImage: per ora è la versione 0.3.1, tra le versioni su GitHub, senza il 3D e le scene salvate.",
+        en: 'Windows 10 or 11, 64-bit, with an installer that does not need administrator rights. Linux x86_64 with glibc 2.34 or newer, as an AppImage, and a system tray; GNOME needs the AppIndicator extension.',
+        it: "Windows 10 o 11 a 64 bit, con un installer che non richiede i permessi di amministratore. Linux x86_64 con glibc 2.34 o più recente, come AppImage, e un'area di notifica; GNOME richiede l'estensione AppIndicator.",
       },
       {
         en: 'Both include everything Cove needs, Python too, which is why they are larger than the others. The interface is in Italian.',

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-30T09:29:50.509Z",
+  "fetchedAt": "2026-12-30T10:47:50.488Z",
   "user": {
     "publicRepos": 18
   },
@@ -205,6 +205,11 @@
         "date": "2026-12-02T08:18:40Z",
         "url": "https://github.com/caste9612/Cove/releases/tag/v0.4.0",
         "assets": [
+          {
+            "name": "Cove-0.4.0-x86_64.AppImage",
+            "size": 122157560,
+            "url": "https://github.com/caste9612/Cove/releases/download/v0.4.0/Cove-0.4.0-x86_64.AppImage"
+          },
           {
             "name": "Cove-Setup-0.4.0.exe",
             "size": 69694609,
