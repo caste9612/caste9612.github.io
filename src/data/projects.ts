@@ -26,6 +26,7 @@ import argusFlame from '../assets/projects/argus/flame.webp';
 import argusGuide from '../assets/projects/argus/guide.webp';
 import coveIcon from '../assets/projects/cove/icon.png';
 import covePanel from '../assets/projects/cove/panel.webp';
+import coveScene from '../assets/projects/cove/scene.webp';
 import inlayIcon from '../assets/projects/inlay/icon.png';
 import inlayBoard from '../assets/projects/inlay/board.webp';
 import inlayMosaic from '../assets/projects/inlay/mosaic.webp';
@@ -634,7 +635,8 @@ export const projects: Project[] = [
     color: '#ff8a3d',
     icon: coveIcon,
     platform: { en: 'Windows and Linux', it: 'Windows e Linux' },
-    downloadFor: { en: 'Windows and Linux', it: 'Windows e Linux' },
+    // Windows only while the latest release has no AppImage (Linux is still at 0.3.1)
+    downloadFor: { en: 'Windows', it: 'Windows' },
     tagline: {
       en: 'System-tray player for background audio.',
       it: "Player nell'area di notifica per l'audio di sottofondo.",
@@ -649,28 +651,28 @@ export const projects: Project[] = [
       it: 'Per avere rumore bianco o pioggia mentre lavoravo dovevo tenere aperto il video in una scheda del browser, con pubblicità e interruzioni.',
     },
     solution: {
-      en: 'It downloads the audio once, at its original quality, and plays it from a small panel in the system tray, also with the media keys. Several sounds can play together, each with its own volume.',
-      it: "Scarica l'audio una volta, alla qualità originale, e lo riproduce da un piccolo pannello nell'area di notifica, anche con i tasti multimediali. Più suoni possono suonare insieme, ognuno con il suo volume.",
+      en: 'It downloads the audio once, at its original quality, and plays it from a small panel in the system tray, also with the media keys. Several sounds can play together, each with its own volume, and with headphones each can be placed around you.',
+      it: "Scarica l'audio una volta, alla qualità originale, e lo riproduce da un piccolo pannello nell'area di notifica, anche con i tasti multimediali. Più suoni possono suonare insieme, ognuno con il suo volume, e in cuffia ognuno si può mettere in un punto intorno a te.",
     },
     intro: {
-      en: 'Cove downloads audio at the best available quality and plays it from a small panel that slides out of the system tray. It is meant for focus audio such as white noise, rain or ambient music, and mixes several sounds: rain over a drone, white noise under music.',
-      it: "Cove scarica l'audio alla migliore qualità disponibile e lo riproduce da un piccolo pannello che esce dall'area di notifica. È pensato per l'audio di concentrazione, come rumore bianco, pioggia o musica ambient, e mescola più suoni: la pioggia sopra un drone, il rumore bianco sotto la musica.",
+      en: 'Cove downloads audio at the best available quality and plays it from a small panel that slides out of the system tray. It is meant for focus audio such as white noise, rain or ambient music, and mixes several sounds: rain over a drone, white noise under music. With headphones, the sounds of the mix can be placed around you in 3D: the rain behind, the drone in front.',
+      it: "Cove scarica l'audio alla migliore qualità disponibile e lo riproduce da un piccolo pannello che esce dall'area di notifica. È pensato per l'audio di concentrazione, come rumore bianco, pioggia o musica ambient, e mescola più suoni: la pioggia sopra un drone, il rumore bianco sotto la musica. In cuffia, i suoni del mix si possono mettere intorno a te in 3D: la pioggia dietro, il drone davanti.",
     },
     features: [
       {
         glyph: 'tray',
         title: { en: 'Tray panel', it: "Pannello nell'area di notifica" },
         text: {
-          en: 'A click on the tray icon opens a panel in the corner of the screen; there is nothing else to open.',
-          it: "Un clic sull'icona apre un pannello nell'angolo dello schermo; non c'è altro da aprire.",
+          en: 'A click on the tray icon opens a panel in the corner of the screen, with every downloaded file and four built-in sounds: two kinds of white noise, a drone and rain. A link copied to the clipboard is offered when it opens.',
+          it: "Un clic sull'icona apre un pannello nell'angolo dello schermo, con tutti i file scaricati e quattro suoni inclusi: due tipi di rumore bianco, un drone e la pioggia. Se hai copiato un link, te lo propone quando si apre.",
         },
       },
       {
         glyph: 'wave',
         title: { en: 'Original quality', it: 'Qualità originale' },
         text: {
-          en: 'Audio is kept in its original format (Opus), without being converted again. A link copied to the clipboard is offered when the panel opens.',
-          it: "L'audio resta nel formato originale (Opus), senza essere riconvertito. Un link copiato negli appunti viene proposto all'apertura del pannello.",
+          en: "Audio is kept in its original format (Opus), without being converted again. The downloader, yt-dlp, updates itself, so a change on YouTube's side doesn't need a new version of Cove.",
+          it: "L'audio resta nel formato originale (Opus), senza essere riconvertito. Il programma che scarica, yt-dlp, si aggiorna da solo: un cambiamento lato YouTube non richiede una nuova versione di Cove.",
         },
       },
       {
@@ -682,6 +684,22 @@ export const projects: Project[] = [
         },
       },
       {
+        glyph: 'headphones',
+        title: { en: '3D in headphones', it: '3D in cuffia' },
+        text: {
+          en: 'The sounds of the mix are dots around your head: drag one in front, behind, nearer or farther and you hear it move straight away. A sound can stay still, circle around you or swing back and forth. It works with any headphones.',
+          it: 'I suoni del mix sono punti intorno alla tua testa: ne trascini uno davanti, dietro, più vicino o più lontano, e lo senti spostarsi subito. Un suono può restare fermo, girarti intorno o andare avanti e indietro. Va bene qualunque cuffia.',
+        },
+      },
+      {
+        glyph: 'library',
+        title: { en: 'Rooms and saved scenes', it: 'Ambienti e scene salvate' },
+        text: {
+          en: 'The whole mix can sit in a small room, a wooden cabin, a hall or outdoors, each with its echoes. A combination of sounds, volumes, positions and room is saved with a name and comes back with a click, also from the tray menu.',
+          it: "Tutto il mix può stare in una stanza, in una baita, in una sala o all'aperto, con i loro echi. Una combinazione di suoni, volumi, posizioni e ambiente si salva con un nome e torna con un clic, anche dal menu dell'icona.",
+        },
+      },
+      {
         glyph: 'keys',
         title: { en: 'Media keys', it: 'Tasti multimediali' },
         text: {
@@ -689,42 +707,34 @@ export const projects: Project[] = [
           it: 'I tasti play e pausa di tastiere e cuffie controllano il mix da qualsiasi punto. Cove compare anche nei controlli multimediali di Windows e dei desktop Linux.',
         },
       },
-      {
-        glyph: 'library',
-        title: { en: 'Library', it: 'Libreria' },
-        text: {
-          en: 'Every downloaded file stays available in the panel, next to four built-in sounds: two kinds of white noise, a drone and rain.',
-          it: 'Ogni file scaricato resta disponibile nel pannello, accanto a quattro suoni inclusi: due tipi di rumore bianco, un drone e la pioggia.',
-        },
-      },
-      {
-        glyph: 'refresh',
-        title: { en: 'Keeps working', it: 'Continua a funzionare' },
-        text: {
-          en: "The downloader, yt-dlp, updates itself, so a change on YouTube's side doesn't need a new version of Cove.",
-          it: 'Il programma che scarica, yt-dlp, si aggiorna da solo: un cambiamento lato YouTube non richiede una nuova versione di Cove.',
-        },
-      },
     ],
     requirements: [
       {
-        en: 'Windows 10 or 11, 64-bit, with an installer that does not need administrator rights. Linux x86_64 with glibc 2.34 or newer, as an AppImage, and a system tray; GNOME needs the AppIndicator extension.',
-        it: "Windows 10 o 11 a 64 bit, con un installer che non richiede i permessi di amministratore. Linux x86_64 con glibc 2.34 o più recente, come AppImage, e un'area di notifica; GNOME richiede l'estensione AppIndicator.",
+        en: 'Windows 10 or 11, 64-bit, with an installer that does not need administrator rights. Linux x86_64 with glibc 2.34 or newer and a system tray (GNOME needs the AppIndicator extension), as an AppImage: for now it is version 0.3.1, among the releases on GitHub, without the 3D and the saved scenes.',
+        it: "Windows 10 o 11 a 64 bit, con un installer che non richiede i permessi di amministratore. Linux x86_64 con glibc 2.34 o più recente e un'area di notifica (GNOME richiede l'estensione AppIndicator), come AppImage: per ora è la versione 0.3.1, tra le versioni su GitHub, senza il 3D e le scene salvate.",
       },
       {
         en: 'Both include everything Cove needs, Python too, which is why they are larger than the others. The interface is in Italian.',
         it: "Entrambi contengono tutto quello che serve a Cove, anche Python, per questo sono più grandi degli altri. L'interfaccia è in italiano.",
       },
     ],
-    stack: ['Python', 'PySide6', 'Qt Multimedia', 'FFmpeg', 'yt-dlp'],
+    stack: ['Python', 'PySide6', 'Qt Multimedia', 'NumPy', 'FFmpeg', 'yt-dlp'],
     statedLicense: 'MIT',
     shots: [
       {
         src: covePanel,
         caption: { en: 'The panel and the mix', it: 'Il pannello e il mix' },
         alt: {
-          en: "Cove's panel: the library of built-in sounds and, at the bottom, a mix of three sounds playing, rain, drone and white noise, each with its progress and volume",
-          it: 'Il pannello di Cove: la libreria dei suoni inclusi e, in basso, un mix di tre suoni in riproduzione, pioggia, drone e rumore bianco, ognuno con avanzamento e volume',
+          en: "Cove's panel: the library with the four built-in sounds and, at the bottom, a mix of three sounds playing in 3D, rain, drone and white noise, each with its progress and volume",
+          it: 'Il pannello di Cove: la libreria con i quattro suoni inclusi e, in basso, un mix di tre suoni in riproduzione in 3D, pioggia, drone e rumore bianco, ognuno con avanzamento e volume',
+        },
+      },
+      {
+        src: coveScene,
+        caption: { en: '3D scene', it: 'Scena 3D' },
+        alt: {
+          en: 'The 3D scene: a map seen from above with the listener at the center, the rain behind, the drone in front and the white noise moving on the left; around it, the saved scenes and the controls for width, height, movement and room',
+          it: "La scena 3D: una mappa vista dall'alto con chi ascolta al centro, la pioggia dietro, il drone davanti e il rumore bianco che si muove a sinistra; intorno, le scene salvate e i controlli di larghezza, altezza, movimento e ambiente",
         },
       },
     ],

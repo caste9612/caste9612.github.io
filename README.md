@@ -36,7 +36,8 @@ The screenshots show demo data, never personal or work data:
   with real Claude Code chats and, for Activity, transcripts built from the real commits. The HTML
   documents shot is the one of its README, on a demo project.
 - Inlay: the app's own preview mode on a demo vault.
-- Cove: a clone with only the built-in sounds.
+- Cove: a clone with only the built-in sounds and invented saved scenes, drawn off screen. The 3D scene is
+  cut above the mix, which is already in the other shot.
 - Prism: the screenshots of its README, from the simulated backend of its interface.
 - Pulse: the screenshots of its README, drawn off screen with invented data (the public IP address is
   one reserved for documentation). Older versions in Pulse's history are real captures: don't use them.
