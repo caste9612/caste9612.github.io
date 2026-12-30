@@ -1,11 +1,13 @@
 import type { APIRoute } from 'astro';
 import { projects } from '../data/projects';
+import { workshop } from '../data/workshop';
 import { repo } from '../lib/github';
 import { langs, url, type Lang } from '../i18n/ui';
 
 // Sitemap for search engines: every page in both languages, each one with the links to its
 // translations (the 404 page is left out). The date of a page is that of the latest release it
-// shows: of its project, or of the newest project for the home page.
+// shows: of its project, or of the newest project for the home page. The workshop page shows no
+// release, so it has no date.
 export const GET: APIRoute = ({ site }) => {
   const abs = (lang: Lang, path: string) => new URL(url(lang, path), site).href;
   const released = (slug: string) => repo(slug).latest?.date.slice(0, 10) ?? null;
@@ -13,6 +15,7 @@ export const GET: APIRoute = ({ site }) => {
   const pages = [
     { path: '', date: dates.sort().at(-1) ?? null },
     ...projects.map((p) => ({ path: `projects/${p.slug}`, date: released(p.slug) })),
+    { path: workshop.slug, date: null },
   ];
   const entries = pages.flatMap(({ path, date }) =>
     langs.map((lang) =>

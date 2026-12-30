@@ -5,7 +5,7 @@ import type { Project } from '../data/projects';
 import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
-  project: Project;
+  project: Pick<Project, 'slug' | 'shots' | 'shotFit'>;
   lang: Lang;
 }
 

@@ -23,6 +23,8 @@ npm run check          # type check
   away from the programs that collect addresses for spam.
 - `src/data/projects.ts`: the projects: texts, features, requirements, stack, screenshots, the
   four boxes of the details section. The order of the array is the order on the site.
+- `src/data/workshop.ts`: the page and the home section about the two programs written for the family
+  company (CNC Monitor and Sterling). They are not public, so they have no download, release or licence.
 - `src/data/github.json`: versions, dates, download sizes, release counts and licences, written by
   `scripts/fetch-github.mjs` before every build. If GitHub can't be reached, or a repository is not
   public, the data already in the file is kept. A `GITHUB_TOKEN` environment variable is optional.
@@ -41,6 +43,9 @@ The screenshots show demo data, never personal or work data:
 - Prism: the screenshots of its README, from the simulated backend of its interface.
 - Pulse: the screenshots of its README, drawn off screen with invented data (the public IP address is
   one reserved for documentation). Older versions in Pulse's history are real captures: don't use them.
+- CNC Monitor and Sterling: copies of the two programs on invented machines, customers, parts and
+  documents, never the ones in use in the company. Every invented name and part code was checked
+  against the real data before use.
 
 When a screenshot is replaced, check it for personal or work data before adding it.
 

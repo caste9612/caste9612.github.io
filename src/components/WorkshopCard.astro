@@ -1,0 +1,43 @@
+---
+// Card of one of the two workshop programs on the home page, built like the card of a main project;
+// it leads to its part of the workshop page.
+import { Image } from 'astro:assets';
+import IconStage from './IconStage.astro';
+import Icon from './Icon.astro';
+import { workshop, type WorkshopApp } from '../data/workshop';
+import { ui, url, type Lang } from '../i18n/ui';
+
+interface Props {
+  app: WorkshopApp;
+  lang: Lang;
+  delay?: string;
+}
+
+const { app: a, lang, delay } = Astro.props;
+const t = ui[lang];
+const page = `${url(lang, 'workshop')}#${a.slug}`;
+const shots = a.shots;
+const slideshow = shots.length > 1;
+---
+
+<article class="panel brk mcard reveal" id={`w-${a.slug}`} style={`--acc: ${a.color}${delay ? `; --d: ${delay}` : ''}`} aria-labelledby={`tw-${a.slug}`}>
+  <IconStage project={a} />
+  <h3 class="pname" id={`tw-${a.slug}`}><a href={page}>{a.name}</a></h3>
+  <p class="ver">{a.status[lang]}</p>
+  <p class="tl">{a.tagline[lang]}</p>
+  <p class="need">{a.need[lang]}</p>
+  <div class:list={['shot', slideshow && `n${shots.length}`]}>
+    <div class:list={['frame', slideshow && 'slides']}>
+      {shots.map((s) => <Image class="slide" src={s.src} widths={[480, 720, 1000, 1400]} sizes="(min-width: 980px) 520px, calc(100vw - 64px)" alt={s.alt[lang]} />)}
+      {slideshow && <span class="dots" aria-hidden="true">{shots.map(() => <i />)}</span>}
+    </div>
+    <p class:list={['caps', slideshow && 'cycle']} aria-hidden="true">
+      {shots.map((s) => <span>{s.caption[lang].replace(/^.*— /, '')}</span>)}
+    </p>
+  </div>
+  <p class="tx">{a.summary[lang]}</p>
+  <div class="actions">
+    <a class="btn primary brk" href={page} aria-label={t.detailsOf(a.name)}>{t.details}<Icon name="arrowRight" /></a>
+    <a class="btn brk" href={`${url(lang)}#contact`}><Icon name="mail" />{workshop.ask[lang]}</a>
+  </div>
+</article>

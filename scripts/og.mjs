@@ -17,6 +17,7 @@ const only = process.argv.slice(2);
 const pages = [
   { name: 'home', path: '' },
   ...['orbit', 'pulse', 'prism', 'argus', 'cove', 'inlay'].map((slug) => ({ name: slug, path: `projects/${slug}/` })),
+  { name: 'workshop', path: 'workshop/' },
 ].filter((p) => only.length === 0 || only.includes(p.name));
 const langs = { en: '', it: 'it/' };
 
@@ -31,6 +32,8 @@ const css = `
   .hero .role { font-size: 15px; margin-top: 22px; }
   .p-hero .stage.xl { height: 300px; }
   .p-hero .p-title { font-size: 84px; }
+  .p-hero .duo .stage { height: 250px; }
+  .p-hero .p-title.long { margin-top: 34px; font-size: 58px; }
   .p-hero .p-tl { max-width: 36ch; margin-top: 22px; font-size: 27px; line-height: 1.4; color: var(--text); }
   .vf { inset: 22px 26px !important; height: auto !important; }
   .og-url { position: fixed; left: 0; right: 0; bottom: 34px; text-align: center; font: 500 15px/1 var(--f-mono); letter-spacing: .2em; color: var(--muted); z-index: 5; }

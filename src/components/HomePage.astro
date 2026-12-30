@@ -10,6 +10,8 @@ import ProjectSmall from './ProjectSmall.astro';
 import Icon from './Icon.astro';
 import Experience from './Experience.astro';
 import Glyph from './Glyph.astro';
+import WorkshopCard from './WorkshopCard.astro';
+import { workshop } from '../data/workshop';
 import photo from '../assets/about/photo.jpg';
 import { mainProjects, otherProjects, projects } from '../data/projects';
 import { person, about, experience, education, skills } from '../data/site';
@@ -111,6 +113,15 @@ const jsonLd = {
         <span class="repos-mark" aria-hidden="true"><Icon name="github" /></span>
         {publicRepos && <p>{t.repos(publicRepos)}</p>}
         <a class="btn brk" href={person.githubRepos}>github.com/caste9612<Icon name="external" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="workshop" class="section" aria-labelledby="workshop-title" data-animated>
+    <div class="wrap">
+      <SectionHead eyebrow={workshop.eyebrow[lang]} title={workshop.sectionTitle[lang]} id="workshop-title" lede={workshop.lede[lang]} />
+      <div class="main-grid">
+        {workshop.apps.map((a, i) => <WorkshopCard app={a} lang={lang} delay={i ? '.12s' : undefined} />)}
       </div>
     </div>
   </section>

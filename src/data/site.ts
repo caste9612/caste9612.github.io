@@ -19,8 +19,8 @@ export const about: { paragraphs: Text[] } = {
       it: 'Sono un ingegnere informatico e vivo in Toscana. Dal 2021 lavoro nel reparto R&D di Visia Lab, sul software di strumenti automatici per la diagnostica in vitro e la patologia digitale.',
     },
     {
-      en: 'In my spare time I develop desktop tools, which I publish on this site.',
-      it: 'Nel tempo libero sviluppo strumenti desktop, che pubblico su questo sito.',
+      en: "In my spare time I develop desktop tools, which I publish on this site, and I wrote the software that connects the machines and runs the office of my family's manufacturing company.",
+      it: "Nel tempo libero sviluppo strumenti desktop, che pubblico su questo sito, e ho scritto il software che collega le macchine e gestisce l'ufficio dell'azienda manifatturiera di famiglia.",
     },
   ],
 };
